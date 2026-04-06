@@ -41,12 +41,12 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4"
-      style={{ background: '#1a1714' }}>
+      style={{ background: 'var(--color-surface-container-low)' }}>
       {/* Subtle background pattern */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-5"
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-[0.03]"
           style={{ background: 'radial-gradient(circle, var(--color-primary-container), transparent)', filter: 'blur(60px)' }} />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full opacity-5"
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full opacity-[0.03]"
           style={{ background: 'radial-gradient(circle, var(--color-primary-container), transparent)', filter: 'blur(60px)' }} />
       </div>
 
@@ -54,23 +54,24 @@ export default function AdminLoginPage() {
         {/* Header */}
         <div className="text-center mb-10">
           <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-sm"
-            style={{ background: 'rgba(197,160,89,0.12)', border: '1px solid rgba(197,160,89,0.2)' }}>
-            <span className="font-headline italic text-3xl font-bold" style={{ color: 'var(--color-primary-container)' }}>
+            style={{ background: 'rgba(119,90,25,0.08)', border: '1px solid rgba(119,90,25,0.15)' }}>
+            <span className="font-headline italic text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>
               A
             </span>
           </div>
-          <h1 className="font-headline text-3xl italic mb-1" style={{ color: 'var(--color-primary-fixed-dim)' }}>
+          <h1 className="font-headline text-3xl italic mb-1" style={{ color: 'var(--color-primary)' }}>
             Aagosh
           </h1>
-          <p className="text-[11px] uppercase tracking-[0.25em]" style={{ color: 'rgba(255,255,255,0.3)' }}>
+          <p className="text-[11px] uppercase tracking-[0.25em]" style={{ color: 'var(--color-outline)' }}>
             Administrative Portal
           </p>
         </div>
 
         {/* Card */}
         <div className="rounded-sm p-8" style={{
-          background: 'var(--color-surface)',
-          boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
+          background: 'white',
+          boxShadow: 'var(--shadow-elevated)',
+          border: '1px solid var(--color-outline-variant)',
         }}>
           <h2 className="font-headline text-xl text-[var(--color-on-surface)] mb-1">Secure Access</h2>
           <p className="text-xs text-[var(--color-on-surface-variant)] mb-6 tracking-wide">
@@ -124,7 +125,7 @@ export default function AdminLoginPage() {
         </div>
 
         <p className="text-center text-[10px] uppercase tracking-widest mt-8"
-          style={{ color: 'rgba(255,255,255,0.15)' }}>
+          style={{ color: 'var(--color-outline)' }}>
           Restricted Access — Authorised Personnel Only
         </p>
       </div>

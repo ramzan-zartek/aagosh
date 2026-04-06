@@ -30,20 +30,20 @@ export function AdminSidebar() {
 
   return (
     <aside className="h-screen w-64 fixed left-0 top-0 overflow-y-auto flex flex-col z-50"
-      style={{ background: '#1a1714', borderRight: '1px solid rgba(255,255,255,0.06)' }}>
+      style={{ background: 'var(--color-surface)', borderRight: '1px solid var(--color-outline-variant)' }}>
 
       {/* Branding */}
       <div className="px-6 py-8">
         <Link href="/admin-panel/dashboard" className="flex items-center gap-3 mb-10">
           <div className="w-10 h-10 flex items-center justify-center rounded-sm flex-shrink-0"
-            style={{ background: 'rgba(197,160,89,0.15)', border: '1px solid rgba(197,160,89,0.25)' }}>
-            <span className="font-headline italic text-xl font-bold" style={{ color: 'var(--color-primary-container)' }}>
+            style={{ background: 'rgba(119,90,25,0.1)', border: '1px solid rgba(119,90,25,0.2)' }}>
+            <span className="font-headline italic text-xl font-bold" style={{ color: 'var(--color-primary)' }}>
               A
             </span>
           </div>
           <div>
-            <h2 className="font-headline text-base" style={{ color: 'var(--color-primary-fixed-dim)' }}>Aagosh</h2>
-            <p className="text-[10px] uppercase tracking-widest" style={{ color: 'rgba(255,255,255,0.3)' }}>
+            <h2 className="font-headline text-base" style={{ color: 'var(--color-primary)' }}>Aagosh</h2>
+            <p className="text-[10px] uppercase tracking-widest" style={{ color: 'var(--color-on-surface-variant)' }}>
               Administrative Portal
             </p>
           </div>
@@ -51,7 +51,7 @@ export function AdminSidebar() {
 
         {/* Section label */}
         <p className="text-[9px] uppercase tracking-[0.2em] mb-3 px-4"
-          style={{ color: 'rgba(255,255,255,0.25)' }}>
+          style={{ color: 'var(--color-outline)' }}>
           Management
         </p>
 
@@ -65,16 +65,16 @@ export function AdminSidebar() {
                 href={item.href}
                 className="px-4 py-2.5 flex items-center gap-3 transition-all duration-200 rounded-sm group"
                 style={active ? {
-                  background: 'rgba(197,160,89,0.12)',
-                  borderLeft: '2px solid var(--color-primary-container)',
-                  color: 'var(--color-primary-fixed-dim)',
+                  background: 'rgba(119,90,25,0.08)',
+                  borderLeft: '2px solid var(--color-primary)',
+                  color: 'var(--color-primary)',
                 } : {
-                  color: 'rgba(255,255,255,0.45)',
+                  color: 'var(--color-on-surface-variant)',
                   borderLeft: '2px solid transparent',
                 }}
               >
                 <span className="material-symbols-outlined text-[18px]"
-                  style={{ color: active ? 'var(--color-primary-container)' : 'rgba(255,255,255,0.3)' }}>
+                  style={{ color: active ? 'var(--color-primary)' : 'var(--color-outline)' }}>
                   {item.icon}
                 </span>
                 <span className={`text-sm ${active ? 'font-medium' : ''}`}>{item.label}</span>
@@ -85,7 +85,7 @@ export function AdminSidebar() {
       </div>
 
       {/* Bottom Section */}
-      <div className="mt-auto px-6 py-6" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      <div className="mt-auto px-6 py-6" style={{ borderTop: '1px solid var(--color-outline-variant)' }}>
         {/* Bottom nav items */}
         <nav className="space-y-0.5 mb-6">
           {BOTTOM_NAV.map((item) => {
@@ -96,16 +96,16 @@ export function AdminSidebar() {
                 href={item.href}
                 className="px-4 py-2.5 flex items-center gap-3 transition-all duration-200 rounded-sm"
                 style={active ? {
-                  background: 'rgba(197,160,89,0.12)',
-                  borderLeft: '2px solid var(--color-primary-container)',
-                  color: 'var(--color-primary-fixed-dim)',
+                  background: 'rgba(119,90,25,0.08)',
+                  borderLeft: '2px solid var(--color-primary)',
+                  color: 'var(--color-primary)',
                 } : {
-                  color: 'rgba(255,255,255,0.45)',
+                  color: 'var(--color-on-surface-variant)',
                   borderLeft: '2px solid transparent',
                 }}
               >
                 <span className="material-symbols-outlined text-[18px]"
-                  style={{ color: active ? 'var(--color-primary-container)' : 'rgba(255,255,255,0.3)' }}>
+                  style={{ color: active ? 'var(--color-primary)' : 'var(--color-outline)' }}>
                   {item.icon}
                 </span>
                 <span className="text-sm">{item.label}</span>
@@ -117,15 +117,15 @@ export function AdminSidebar() {
         {/* User Info */}
         {user && (
           <div className="px-1">
-            <p className="text-xs truncate mb-0.5" style={{ color: 'rgba(255,255,255,0.4)' }}>
+            <p className="text-xs truncate mb-0.5" style={{ color: 'var(--color-on-surface-variant)' }}>
               {user.name || user.email}
             </p>
             <button
               onClick={() => logout()}
               className="text-[10px] uppercase tracking-widest transition-colors"
-              style={{ color: 'rgba(255,255,255,0.25)' }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-primary-container)')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.25)')}
+              style={{ color: 'var(--color-outline)' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-primary)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-outline)')}
             >
               Sign Out
             </button>
