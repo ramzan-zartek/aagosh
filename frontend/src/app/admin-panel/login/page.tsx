@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/hooks/use-auth'
 import apiClient from '@/services/api/axios-client'
@@ -14,8 +14,13 @@ export default function AdminLoginPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
+  useEffect(() => {
+    if (isAuthenticated && user?.role === 'admin') {
+      router.replace('/admin-panel/dashboard')
+    }
+  }, [isAuthenticated, user, router])
+
   if (isAuthenticated && user?.role === 'admin') {
-    router.replace('/admin-panel/dashboard')
     return null
   }
 
