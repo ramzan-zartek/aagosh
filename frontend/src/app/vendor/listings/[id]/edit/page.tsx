@@ -24,6 +24,12 @@ export default function EditListingPage({ params }: { params: Promise<{ id: stri
   if (isLoading) return <p className="text-gray-500 py-8">Loading...</p>
   if (!listing) return <p className="text-gray-500 py-8">Listing not found</p>
 
+  const initialData: Partial<VendorListingCreate> & { id?: number } = {
+    ...listing,
+    budget_min: listing.budget_min != null ? Number(listing.budget_min) : null,
+    budget_max: listing.budget_max != null ? Number(listing.budget_max) : null,
+  }
+
   const handleSubmit = async (data: VendorListingCreate) => {
     if (listingType === 'venue') await vendorPortalService.updateVenue(listingId, data)
     else await vendorPortalService.updateVendorListing(listingId, data)
@@ -55,7 +61,7 @@ export default function EditListingPage({ params }: { params: Promise<{ id: stri
       )}
       <div className="space-y-6">
         <ImageManager images={listing.images || []} onUpload={handleUpload} onDelete={handleDeleteImage} />
-        <ListingForm initialData={listing} listingType={listingType} onSubmit={handleSubmit} />
+        <ListingForm initialData={initialData} listingType={listingType} onSubmit={handleSubmit} />
       </div>
     </div>
   )
