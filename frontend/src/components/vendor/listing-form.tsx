@@ -15,6 +15,10 @@ interface ListingFormProps {
   skipRedirect?: boolean
 }
 
+const LABEL_CLASS = 'block text-[10px] uppercase tracking-widest text-stone-500 mb-2 font-bold'
+const INPUT_CLASS = 'input-editorial w-full bg-transparent border-0 border-b-2 py-2 px-0 text-[var(--color-on-surface)] placeholder:text-stone-300 focus:ring-0 focus:outline-none'
+const SELECT_CLASS = 'input-editorial w-full bg-transparent border-0 border-b-2 py-2 px-0 text-[var(--color-on-surface)] focus:ring-0 focus:outline-none'
+
 export function ListingForm({ initialData, listingType, onSubmit, skipRedirect }: ListingFormProps) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
@@ -82,123 +86,295 @@ export function ListingForm({ initialData, listingType, onSubmit, skipRedirect }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-2xl space-y-6">
-      {error && <div className="p-3 bg-red-50 text-red-600 text-sm rounded-lg">{error}</div>}
+    <form onSubmit={handleSubmit} className="space-y-16">
+      {error && (
+        <div className="p-4 bg-[var(--color-error)]/8 border border-[var(--color-error)]/20 rounded-sm text-sm text-[var(--color-error)]">
+          {error}
+        </div>
+      )}
 
-      <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
-        <h3 className="font-semibold">Basic Info</h3>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Title *</label>
-          <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} required className="w-full px-3 py-2 border rounded-lg text-sm" />
+      {/* Basic Info */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="md:col-span-4">
+          <h3 className="font-headline text-xl text-[var(--color-on-surface)] mb-2">Basic Info</h3>
+          <p className="text-sm text-[var(--color-on-surface-variant)] leading-relaxed">
+            Establish your brand identity with a compelling title and an evocative description.
+          </p>
         </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Slug</label>
-          <input type="text" value={slug} onChange={(e) => setSlug(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm bg-gray-50" />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={4} className="w-full px-3 py-2 border rounded-lg text-sm" />
+        <div className="md:col-span-8 space-y-8">
+          <div>
+            <label className={LABEL_CLASS}>Listing Title *</label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+              placeholder="e.g. The Imperial Rose Ballroom"
+              className={`${INPUT_CLASS} text-xl font-headline placeholder:font-headline`}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label className={LABEL_CLASS}>Category *</label>
+              <select
+                value={category}
+                onChange={(e) => { setCategory(Number(e.target.value)); setSubcategory(null) }}
+                required
+                className={SELECT_CLASS}
+              >
+                <option value={0}>Select category</option>
+                {categories?.map((c: Category) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={LABEL_CLASS}>Sub-Category</label>
+              <select
+                value={subcategory || ''}
+                onChange={(e) => setSubcategory(e.target.value ? Number(e.target.value) : null)}
+                className={SELECT_CLASS}
+              >
+                <option value="">None</option>
+                {selectedCategory?.subcategories.map((sc) => <option key={sc.id} value={sc.id}>{sc.name}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className={LABEL_CLASS}>Listing URL (Slug)</label>
+            <div className="flex items-center border-b-2 border-[var(--color-outline-variant)]">
+              <span className="text-[var(--color-on-surface-variant)] text-sm pr-1">aagosh.com/listing/</span>
+              <input
+                type="text"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+                className="w-full bg-transparent border-0 focus:ring-0 focus:outline-none py-2 px-0 text-[var(--color-on-surface-variant)] font-medium italic"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className={LABEL_CLASS}>Description</label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={4}
+              placeholder="Describe the ambiance, heritage, and unique features..."
+              className={`${INPUT_CLASS} resize-none`}
+            />
+          </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
-        <h3 className="font-semibold">Category & Location</h3>
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Category *</label>
-            <select value={category} onChange={(e) => { setCategory(Number(e.target.value)); setSubcategory(null) }} required className="w-full px-3 py-2 border rounded-lg text-sm">
-              <option value={0}>Select category</option>
-              {categories?.map((c: Category) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Sub-category</label>
-            <select value={subcategory || ''} onChange={(e) => setSubcategory(e.target.value ? Number(e.target.value) : null)} className="w-full px-3 py-2 border rounded-lg text-sm">
-              <option value="">None</option>
-              {selectedCategory?.subcategories.map((sc) => <option key={sc.id} value={sc.id}>{sc.name}</option>)}
-            </select>
-          </div>
+      <div className="h-px bg-[var(--color-outline-variant)]/30" />
+
+      {/* Location & Contact */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="md:col-span-4">
+          <h3 className="font-headline text-xl text-[var(--color-on-surface)] mb-2">Location &amp; Contact</h3>
+          <p className="text-sm text-[var(--color-on-surface-variant)] leading-relaxed">
+            Where can clients find your masterpiece? Ensure all contact channels are active.
+          </p>
         </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">City *</label>
-          <select value={city} onChange={(e) => setCity(Number(e.target.value))} required className="w-full px-3 py-2 border rounded-lg text-sm">
-            <option value={0}>Select city</option>
-            {cities?.map((c: City) => <option key={c.id} value={c.id}>{c.name}</option>)}
-          </select>
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
-          <textarea value={address} onChange={(e) => setAddress(e.target.value)} rows={2} className="w-full px-3 py-2 border rounded-lg text-sm" />
+        <div className="md:col-span-8 space-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label className={LABEL_CLASS}>City *</label>
+              <select
+                value={city}
+                onChange={(e) => setCity(Number(e.target.value))}
+                required
+                className={SELECT_CLASS}
+              >
+                <option value={0}>Select city</option>
+                {cities?.map((c: City) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={LABEL_CLASS}>Address</label>
+              <input
+                type="text"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="12-B, Mall Road"
+                className={INPUT_CLASS}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div>
+              <label className={LABEL_CLASS}>Phone Number</label>
+              <input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+92 300 1234567"
+                className={INPUT_CLASS}
+              />
+            </div>
+            <div>
+              <label className={LABEL_CLASS}>WhatsApp</label>
+              <input
+                type="tel"
+                value={whatsapp}
+                onChange={(e) => setWhatsapp(e.target.value)}
+                placeholder="+92 300 1234567"
+                className={INPUT_CLASS}
+              />
+            </div>
+            <div>
+              <label className={LABEL_CLASS}>Email Address</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="concierge@venue.com"
+                className={INPUT_CLASS}
+              />
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
-        <h3 className="font-semibold">Contact Details</h3>
-        <div className="grid grid-cols-3 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
-            <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">WhatsApp</label>
-            <input type="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" />
-          </div>
-        </div>
-      </div>
+      <div className="h-px bg-[var(--color-outline-variant)]/30" />
 
-      <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
-        <h3 className="font-semibold">Pricing</h3>
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Budget Min (₹)</label>
-            <input type="number" value={budgetMin} onChange={(e) => setBudgetMin(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Budget Max (₹)</label>
-            <input type="number" value={budgetMax} onChange={(e) => setBudgetMax(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" />
-          </div>
-        </div>
-      </div>
-
+      {/* Venue Specifics */}
       {listingType === 'venue' && (
-        <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
-          <h3 className="font-semibold">Venue Details</h3>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Capacity</label>
-              <input type="number" value={capacity} onChange={(e) => setCapacity(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" />
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div className="md:col-span-4">
+              <h3 className="font-headline text-xl text-[var(--color-on-surface)] mb-2">Venue Specifics</h3>
+              <p className="text-sm text-[var(--color-on-surface-variant)] leading-relaxed">
+                Technical details that help planners orchestrate their perfect event.
+              </p>
             </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Rooms Available</label>
-              <input type="number" value={roomsAvailable} onChange={(e) => setRoomsAvailable(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" />
+            <div className="md:col-span-8 bg-[var(--color-surface-container-low)] p-8 rounded-xl space-y-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div>
+                  <label className={LABEL_CLASS}>Total Capacity</label>
+                  <input
+                    type="number"
+                    value={capacity}
+                    onChange={(e) => setCapacity(e.target.value)}
+                    placeholder="500"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+                <div>
+                  <label className={LABEL_CLASS}>Guest Rooms Available</label>
+                  <input
+                    type="number"
+                    value={roomsAvailable}
+                    onChange={(e) => setRoomsAvailable(e.target.value)}
+                    placeholder="12"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
+              <div>
+                <label className={LABEL_CLASS}>Amenities (comma-separated)</label>
+                <input
+                  type="text"
+                  value={amenities}
+                  onChange={(e) => setAmenities(e.target.value)}
+                  placeholder="e.g. Parking, AC, WiFi, Bridal Suite"
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div>
+                  <label className={LABEL_CLASS}>Min Budget (PKR)</label>
+                  <input
+                    type="number"
+                    value={budgetMin}
+                    onChange={(e) => setBudgetMin(e.target.value)}
+                    placeholder="250,000"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+                <div>
+                  <label className={LABEL_CLASS}>Max Budget (PKR)</label>
+                  <input
+                    type="number"
+                    value={budgetMax}
+                    onChange={(e) => setBudgetMax(e.target.value)}
+                    placeholder="1,000,000"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
             </div>
           </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Amenities (comma-separated)</label>
-            <input type="text" value={amenities} onChange={(e) => setAmenities(e.target.value)} placeholder="e.g. Parking, AC, WiFi" className="w-full px-3 py-2 border rounded-lg text-sm" />
-          </div>
-        </div>
+          <div className="h-px bg-[var(--color-outline-variant)]/30" />
+        </>
       )}
 
+      {/* Services (vendor-only) */}
       {listingType === 'vendor' && (
-        <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
-          <h3 className="font-semibold">Services</h3>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Services Offered (comma-separated)</label>
-            <input type="text" value={servicesOffered} onChange={(e) => setServicesOffered(e.target.value)} placeholder="e.g. Wedding Photography, Pre-wedding Shoot" className="w-full px-3 py-2 border rounded-lg text-sm" />
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div className="md:col-span-4">
+              <h3 className="font-headline text-xl text-[var(--color-on-surface)] mb-2">Service Details</h3>
+              <p className="text-sm text-[var(--color-on-surface-variant)] leading-relaxed">
+                Describe the services you offer to help clients understand your offerings.
+              </p>
+            </div>
+            <div className="md:col-span-8 bg-[var(--color-surface-container-low)] p-8 rounded-xl space-y-8">
+              <div>
+                <label className={LABEL_CLASS}>Services Offered (comma-separated)</label>
+                <input
+                  type="text"
+                  value={servicesOffered}
+                  onChange={(e) => setServicesOffered(e.target.value)}
+                  placeholder="e.g. Wedding Photography, Pre-wedding Shoot"
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div>
+                  <label className={LABEL_CLASS}>Min Budget (PKR)</label>
+                  <input
+                    type="number"
+                    value={budgetMin}
+                    onChange={(e) => setBudgetMin(e.target.value)}
+                    placeholder="250,000"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+                <div>
+                  <label className={LABEL_CLASS}>Max Budget (PKR)</label>
+                  <input
+                    type="number"
+                    value={budgetMax}
+                    onChange={(e) => setBudgetMax(e.target.value)}
+                    placeholder="1,000,000"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+          <div className="h-px bg-[var(--color-outline-variant)]/30" />
+        </>
       )}
 
-      <div className="flex gap-3">
-        <button type="submit" disabled={loading} className="px-6 py-2.5 bg-[var(--color-primary)] text-white rounded-lg hover:bg-[var(--color-primary-light)] disabled:opacity-50 transition font-medium text-sm">
-          {loading ? 'Saving...' : (initialData?.id ? 'Update Listing' : 'Create Listing')}
+      {/* Form Actions */}
+      <div className="flex flex-col sm:flex-row gap-4 justify-end pt-4 pb-12">
+        <button
+          type="button"
+          onClick={() => router.back()}
+          className="px-10 py-4 text-[var(--color-on-surface-variant)] font-bold text-[10px] uppercase tracking-[0.2em] hover:text-[var(--color-on-surface)] transition-colors"
+        >
+          Save as Draft
         </button>
-        <button type="button" onClick={() => router.back()} className="px-6 py-2.5 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 transition">Cancel</button>
+        <button
+          type="submit"
+          disabled={loading}
+          className="btn-gold px-12 py-4 rounded-sm text-[10px] uppercase tracking-[0.2em] shadow-xl disabled:opacity-50"
+        >
+          {loading ? 'Saving...' : (initialData?.id ? 'UPDATE LISTING' : 'PUBLISH LISTING')}
+        </button>
       </div>
     </form>
   )

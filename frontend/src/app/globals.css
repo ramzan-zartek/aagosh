@@ -1,18 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --color-primary: #1a365d;
-  --color-primary-light: #2a4a7f;
-  --color-accent: #e53e3e;
-  --color-bg: #ffffff;
-  --color-bg-secondary: #f7fafc;
-  --color-text: #1a202c;
-  --color-text-secondary: #718096;
-  --color-border: #e2e8f0;
+@theme {
+  /* Fonts */
+  --font-serif: 'Noto Serif', serif;
+  --font-body: 'Manrope', sans-serif;
+
+  /* Primary */
+  --color-primary: #775a19;
+  --color-primary-container: #c5a059;
+  --color-primary-fixed: #ffdea5;
+  --color-primary-fixed-dim: #e9c176;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #2a1f00;
+
+  /* Secondary */
+  --color-secondary: #5f5e60;
+  --color-secondary-container: #e1dfe1;
+  --color-on-secondary: #ffffff;
+
+  /* Tertiary */
+  --color-tertiary: #6b5c42;
+  --color-tertiary-container: #b5a384;
+  --color-tertiary-fixed: #f4e0be;
+
+  /* Surface */
+  --color-surface: #fcf9f8;
+  --color-surface-dim: #dcd9d9;
+  --color-surface-container: #f0edec;
+  --color-surface-container-low: #f6f3f2;
+  --color-surface-container-high: #eae7e6;
+  --color-on-surface: #1c1b1b;
+  --color-on-surface-variant: #4d4640;
+  --color-inverse-surface: #313030;
+  --color-inverse-on-surface: #f4f0ef;
+
+  /* Outline */
+  --color-outline: #7f7667;
+  --color-outline-variant: #d1c5b4;
+
+  /* Error */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  /* Shadows */
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  color: var(--color-text);
-  background: var(--color-bg);
+  font-family: 'Manrope', sans-serif;
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Serif headings utility */
+.font-headline {
+  font-family: 'Noto Serif', serif;
+}
+
+/* Gold gradient button */
+.btn-gold {
+  background: linear-gradient(135deg, #775a19 0%, #c5a059 100%);
+  color: white;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #8a6a1e 0%, #d4ae65 100%);
+  box-shadow: 0 4px 12px rgba(119, 90, 25, 0.3);
+}
+
+/* Ghost button */
+.btn-ghost {
+  border: 1.5px solid var(--color-outline-variant);
+  color: var(--color-on-surface);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Material icon */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Input styling */
+.input-editorial {
+  border: 1.5px solid var(--color-outline-variant);
+  background: transparent;
+  font-family: 'Manrope', sans-serif;
+  transition: border-color 0.2s;
+}
+.input-editorial:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(119, 90, 25, 0.1);
+}
+
+/* Status badges */
+.badge-published { background: #e8f5e9; color: #2e7d32; }
+.badge-pending { background: #fff3e0; color: #e65100; }
+.badge-rejected { background: #ffebee; color: #c62828; }
+.badge-draft { background: #f5f5f5; color: #616161; }

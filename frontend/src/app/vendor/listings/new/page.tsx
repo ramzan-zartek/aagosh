@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ListingForm } from '@/components/vendor/listing-form'
 import { vendorPortalService } from '@/services/api/vendor-portal-service'
 import type { VendorListingCreate } from '@/types/vendor-portal'
@@ -58,45 +59,97 @@ export default function NewListingPage() {
     router.push('/vendor/listings')
   }
 
+  const typeLabel = listingType === 'venue' ? 'Venue' : 'Service'
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-6">New {listingType === 'venue' ? 'Venue' : 'Service'} Listing</h1>
+    <section className="max-w-5xl w-full mx-auto px-6 py-12 flex-1">
+      {/* Breadcrumb */}
+      <div className="mb-12">
+        <nav className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-stone-400 mb-4 font-bold">
+          <Link href="/vendor/dashboard" className="hover:text-[var(--color-primary)] transition-colors">Dashboard</Link>
+          <span className="material-symbols-outlined text-[12px]">chevron_right</span>
+          <Link href="/vendor/listings" className="hover:text-[var(--color-primary)] transition-colors">Listings</Link>
+          <span className="material-symbols-outlined text-[12px]">chevron_right</span>
+          <span className="text-[var(--color-on-surface)]">Create New {typeLabel} Listing</span>
+        </nav>
+        <h1 className="font-headline text-4xl md:text-5xl text-[var(--color-on-surface)] mb-2">
+          Create New {typeLabel} Listing
+        </h1>
+        <p className="text-[var(--color-on-surface-variant)] max-w-xl italic">
+          Craft a captivating experience for your future guests by providing meticulous details of your elegant {typeLabel.toLowerCase()}.
+        </p>
+      </div>
 
-      <div className="max-w-2xl mb-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-5">
-          <h3 className="font-semibold mb-4">Images</h3>
-
-          {queuedFiles.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-4">
+      <div className="space-y-16">
+        {/* Image Gallery Section */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div className="md:col-span-4">
+            <h3 className="font-headline text-xl text-[var(--color-on-surface)] mb-2">Image Gallery</h3>
+            <p className="text-sm text-[var(--color-on-surface-variant)] leading-relaxed">
+              High-resolution imagery is the heartbeat of your listing. Upload at least 5 images.
+            </p>
+          </div>
+          <div className="md:col-span-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {queuedFiles.map((file, i) => (
-                <div key={i} className="relative group aspect-[4/3] rounded-lg overflow-hidden bg-gray-100">
-                  <Image src={URL.createObjectURL(file)} alt={file.name} fill unoptimized className="object-cover" />
+                <div key={i} className={`relative aspect-square rounded-xl overflow-hidden group cursor-pointer ${i === 0 ? 'border-2 border-[var(--color-primary)] shadow-lg' : ''}`}>
+                  <Image
+                    src={URL.createObjectURL(file)}
+                    alt={file.name}
+                    fill
+                    unoptimized
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
                   {i === 0 && (
-                    <span className="absolute top-1 left-1 bg-[var(--color-primary)] text-white text-xs px-1.5 py-0.5 rounded">Primary</span>
+                    <div className="absolute top-3 left-3 bg-[var(--color-primary)] text-white text-[10px] font-bold px-2 py-1 uppercase tracking-widest rounded-sm">
+                      Primary
+                    </div>
                   )}
-                  <button onClick={() => handleRemoveFile(i)}
-                    className="absolute top-1 right-1 bg-red-500 text-white w-6 h-6 rounded-full text-xs opacity-0 group-hover:opacity-100 transition">
-                    ✕
+                  <button
+                    onClick={() => handleRemoveFile(i)}
+                    type="button"
+                    className="absolute top-3 right-3 w-8 h-8 bg-black/40 backdrop-blur-md rounded-full text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <span className="material-symbols-outlined text-sm">close</span>
                   </button>
                 </div>
               ))}
+
+              {/* Add photo slot */}
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="aspect-square border-2 border-dashed border-[var(--color-outline-variant)] rounded-xl flex flex-col items-center justify-center text-stone-400 hover:border-[var(--color-primary-container)] hover:text-[var(--color-primary)] transition-all cursor-pointer bg-[var(--color-surface-container-low)] group"
+              >
+                <span className="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">add_photo_alternate</span>
+                <span className="text-[10px] uppercase tracking-widest mt-2 font-bold">Add Photo</span>
+              </div>
             </div>
-          )}
 
-          {uploading && (
-            <p className="text-sm text-blue-600 mb-3">{uploadProgress}</p>
-          )}
+            {uploading && (
+              <p className="text-sm text-[var(--color-primary)] mt-3 font-medium">{uploadProgress}</p>
+            )}
+            {queuedFiles.length > 0 && (
+              <p className="text-xs text-[var(--color-on-surface-variant)] mt-2">
+                {queuedFiles.length} image{queuedFiles.length !== 1 ? 's' : ''} queued. First image will be set as primary.
+              </p>
+            )}
 
-          <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handleAddFiles} className="hidden" />
-          <button onClick={() => fileInputRef.current?.click()} type="button"
-            className="px-4 py-2 border border-dashed border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50 transition w-full">
-            + Add Images
-          </button>
-          <p className="text-xs text-gray-400 mt-2">First image will be set as primary. You can add more images after creating the listing.</p>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleAddFiles}
+              className="hidden"
+            />
+          </div>
         </div>
-      </div>
 
-      <ListingForm listingType={listingType} onSubmit={handleSubmit} skipRedirect />
-    </div>
+        <div className="h-px bg-[var(--color-outline-variant)]/30" />
+
+        {/* Listing Form */}
+        <ListingForm listingType={listingType} onSubmit={handleSubmit} skipRedirect />
+      </div>
+    </section>
   )
 }
