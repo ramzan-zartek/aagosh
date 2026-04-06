@@ -7,12 +7,19 @@ import { CategoryGrid } from '@/components/home/category-grid'
 import { FeaturedSection } from '@/components/home/featured-section'
 import { BannerCarousel } from '@/components/home/banner-carousel'
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string>>
+}) {
+  const params = await searchParams
+  const cityFilter = params.city || ''
+
   const [venueCategories, vendorCategories, featuredVenues, featuredVendors, banners] = await Promise.all([
     categoryService.list('venue').then((r) => r.data.results).catch(() => []),
     categoryService.list('vendor').then((r) => r.data.results).catch(() => []),
-    venueService.getFeatured().then((r) => r.data).catch(() => []),
-    vendorService.getFeatured().then((r) => r.data).catch(() => []),
+    venueService.list({ city: cityFilter || undefined, ordering: '-rating', page: 1 }).then((r) => r.data.results.slice(0, 8)).catch(() => []),
+    vendorService.list({ city: cityFilter || undefined, ordering: '-rating', page: 1 }).then((r) => r.data.results.slice(0, 8)).catch(() => []),
     bannerService.list().then((r) => r.data).catch(() => []),
   ])
 

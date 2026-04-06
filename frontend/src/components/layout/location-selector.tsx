@@ -1,15 +1,22 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import useSWR from 'swr'
 import { cityService } from '@/services/api/city-service'
 import { useLocation } from '@/hooks/use-location'
 import type { City } from '@/types'
 
+// Pages where city selection auto-updates the URL for server-side filtering
+const FILTERABLE_PATHS = ['/venues', '/vendors', '/in/en']
+
 export function LocationSelector() {
   const { selectedCity, setCity, setCities } = useLocation()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
 
   const { data: citiesData } = useSWR('header-cities', () =>
     cityService.list().then((r) => r.data.results)
@@ -26,6 +33,25 @@ export function LocationSelector() {
     document.addEventListener('mousedown', handleClick)
     return () => document.removeEventListener('mousedown', handleClick)
   }, [])
+
+  const isFilterablePage = FILTERABLE_PATHS.some((p) => pathname.includes(p) || pathname === p)
+
+  const handleSelectCity = (city: City | null) => {
+    setCity(city)
+    setOpen(false)
+
+    // Auto-update URL so server re-fetches with city filter
+    if (isFilterablePage) {
+      const params = new URLSearchParams(searchParams.toString())
+      if (city) {
+        params.set('city', city.slug)
+      } else {
+        params.delete('city')
+      }
+      params.delete('page')
+      router.push(`${pathname}?${params.toString()}`)
+    }
+  }
 
   return (
     <div ref={ref} className="relative">
@@ -55,7 +81,7 @@ export function LocationSelector() {
           }}
         >
           <button
-            onClick={() => { setCity(null); setOpen(false) }}
+            onClick={() => handleSelectCity(null)}
             className="w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center gap-2"
             style={{
               color: !selectedCity ? 'var(--color-primary)' : 'var(--color-on-surface)',
@@ -71,7 +97,7 @@ export function LocationSelector() {
           {citiesData?.map((city: City) => (
             <button
               key={city.id}
-              onClick={() => { setCity(city); setOpen(false) }}
+              onClick={() => handleSelectCity(city)}
               className="w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center gap-2"
               style={{
                 color: selectedCity?.id === city.id ? 'var(--color-primary)' : 'var(--color-on-surface)',

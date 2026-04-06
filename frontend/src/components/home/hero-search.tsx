@@ -3,10 +3,12 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useLocation } from '@/hooks/use-location'
 
 export function HeroSearch() {
   const t = useTranslations('home')
   const router = useRouter()
+  const { selectedCity } = useLocation()
   const [query, setQuery] = useState('')
   const [service, setService] = useState('venues')
   const [date, setDate] = useState('')
@@ -16,6 +18,7 @@ export function HeroSearch() {
     const base = service === 'vendors' ? '/in/en/vendors' : '/in/en/venues'
     const params = new URLSearchParams()
     if (query.trim()) params.set('search', query.trim())
+    if (selectedCity) params.set('city', selectedCity.slug)
     if (date) params.set('date', date)
     const qs = params.toString()
     router.push(qs ? `${base}?${qs}` : base)
