@@ -33,39 +33,100 @@ export default function AdminLoginPage() {
       login(data.user, data.tokens)
       router.replace('/admin-panel/dashboard')
     } catch {
-      setError('Invalid credentials')
+      setError('Invalid credentials. Please verify your administrative access.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-900 px-4">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-white">EZvenues</h1>
-          <p className="text-gray-400 mt-1">Admin Panel</p>
+    <div className="min-h-screen flex items-center justify-center px-4"
+      style={{ background: '#1a1714' }}>
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-5"
+          style={{ background: 'radial-gradient(circle, var(--color-primary-container), transparent)', filter: 'blur(60px)' }} />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full opacity-5"
+          style={{ background: 'radial-gradient(circle, var(--color-primary-container), transparent)', filter: 'blur(60px)' }} />
+      </div>
+
+      <div className="w-full max-w-sm relative z-10">
+        {/* Header */}
+        <div className="text-center mb-10">
+          <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-sm"
+            style={{ background: 'rgba(197,160,89,0.12)', border: '1px solid rgba(197,160,89,0.2)' }}>
+            <span className="font-headline italic text-3xl font-bold" style={{ color: 'var(--color-primary-container)' }}>
+              A
+            </span>
+          </div>
+          <h1 className="font-headline text-3xl italic mb-1" style={{ color: 'var(--color-primary-fixed-dim)' }}>
+            Aagosh
+          </h1>
+          <p className="text-[11px] uppercase tracking-[0.25em]" style={{ color: 'rgba(255,255,255,0.3)' }}>
+            Administrative Portal
+          </p>
         </div>
-        <div className="bg-white rounded-xl shadow-lg p-6">
-          <h2 className="text-lg font-semibold mb-4">Admin Login</h2>
-          {error && <div className="mb-4 p-3 bg-red-50 text-red-600 text-sm rounded-lg">{error}</div>}
-          <form onSubmit={handleSubmit} className="space-y-4">
+
+        {/* Card */}
+        <div className="rounded-sm p-8" style={{
+          background: 'var(--color-surface)',
+          boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
+        }}>
+          <h2 className="font-headline text-xl text-[var(--color-on-surface)] mb-1">Secure Access</h2>
+          <p className="text-xs text-[var(--color-on-surface-variant)] mb-6 tracking-wide">
+            Enter your administrative credentials to continue.
+          </p>
+
+          {error && (
+            <div className="mb-5 px-4 py-3 rounded-sm text-sm"
+              style={{ background: '#ffebee', color: '#c62828', border: '1px solid #ffcdd2' }}>
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900" />
+              <label className="block text-[11px] uppercase tracking-widest text-[var(--color-on-surface-variant)] mb-2">
+                Email Address
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                placeholder="admin@aagosh.com"
+                className="input-editorial w-full px-4 py-3 rounded-sm text-sm text-[var(--color-on-surface)]"
+                style={{ background: 'var(--color-surface-container-low)' }}
+              />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900" />
+              <label className="block text-[11px] uppercase tracking-widest text-[var(--color-on-surface-variant)] mb-2">
+                Password
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                placeholder="••••••••"
+                className="input-editorial w-full px-4 py-3 rounded-sm text-sm text-[var(--color-on-surface)]"
+                style={{ background: 'var(--color-surface-container-low)' }}
+              />
             </div>
-            <button type="submit" disabled={loading}
-              className="w-full py-2.5 bg-gray-900 text-white rounded-lg hover:bg-gray-800 disabled:opacity-50 transition font-medium">
-              {loading ? 'Logging in...' : 'Login'}
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-gold w-full py-3 rounded-sm text-xs tracking-widest uppercase disabled:opacity-50 mt-2"
+            >
+              {loading ? 'Authenticating...' : 'Access Admin Panel'}
             </button>
           </form>
         </div>
+
+        <p className="text-center text-[10px] uppercase tracking-widest mt-8"
+          style={{ color: 'rgba(255,255,255,0.15)' }}>
+          Restricted Access — Authorised Personnel Only
+        </p>
       </div>
     </div>
   )

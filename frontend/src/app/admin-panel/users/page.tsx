@@ -21,13 +21,49 @@ export default function AdminUsersPage() {
   ]
 
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-6">Users</h1>
-      <div className="mb-4">
-        <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by name, phone, or email..." className="px-4 py-2 border border-gray-300 rounded-lg text-sm w-80 focus:outline-none focus:ring-2 focus:ring-gray-400" />
+    <div className="p-8 space-y-8 max-w-7xl">
+      {/* Page Header */}
+      <div>
+        <p className="text-[10px] uppercase tracking-[0.25em] mb-2" style={{ color: 'var(--color-primary)' }}>
+          User Management
+        </p>
+        <h1 className="font-headline text-4xl text-[var(--color-on-surface)]">
+          Registered Users
+        </h1>
+        <p className="text-sm mt-1" style={{ color: 'var(--color-on-surface-variant)' }}>
+          All platform users and their account activity.
+        </p>
       </div>
-      <DataTable columns={columns} data={data?.results || []} totalCount={data?.count || 0} loading={isLoading} />
+
+      {/* Search Bar */}
+      <div className="relative">
+        <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[18px]"
+          style={{ color: 'var(--color-outline)' }}>
+          search
+        </span>
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search by name, phone, or email..."
+          className="pl-12 pr-4 py-3 rounded-sm text-sm w-96 focus:outline-none"
+          style={{
+            background: 'white',
+            border: '1.5px solid var(--color-outline-variant)',
+            color: 'var(--color-on-surface)',
+          }}
+          onFocus={(e) => (e.target.style.borderColor = 'var(--color-primary)')}
+          onBlur={(e) => (e.target.style.borderColor = 'var(--color-outline-variant)')}
+        />
+      </div>
+
+      {/* Table */}
+      <DataTable
+        columns={columns}
+        data={data?.results || []}
+        totalCount={data?.count || 0}
+        loading={isLoading}
+      />
     </div>
   )
 }

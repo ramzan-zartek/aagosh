@@ -32,37 +32,124 @@ export default function AdminVendorsPage() {
   }
 
   const columns = [
-    { key: 'name', label: 'Name', render: (v: AdminVendorAccount) => v.name || '—' },
-    { key: 'email', label: 'Email', render: (v: AdminVendorAccount) => v.email || '—' },
-    { key: 'phone', label: 'Phone', render: (v: AdminVendorAccount) => v.phone || '—' },
+    { key: 'name', label: 'Name', render: (v: AdminVendorAccount) => (
+      <span className="font-medium text-[var(--color-on-surface)]">{v.name || '—'}</span>
+    )},
+    { key: 'email', label: 'Email', render: (v: AdminVendorAccount) => (
+      <span style={{ color: 'var(--color-on-surface-variant)' }}>{v.email || '—'}</span>
+    )},
+    { key: 'phone', label: 'Phone', render: (v: AdminVendorAccount) => (
+      <span style={{ color: 'var(--color-on-surface-variant)' }}>{v.phone || '—'}</span>
+    )},
     { key: 'is_approved', label: 'Status', render: (v: AdminVendorAccount) => (
-      <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${v.is_approved ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700'}`}>
+      <span className={`px-2.5 py-1 rounded-sm text-xs font-medium uppercase tracking-wide ${
+        v.is_approved ? 'badge-published' : 'badge-pending'
+      }`}>
         {v.is_approved ? 'Approved' : 'Pending'}
       </span>
     )},
     { key: 'created_at', label: 'Registered', render: (v: AdminVendorAccount) => new Date(v.created_at).toLocaleDateString('en-IN') },
     { key: 'actions', label: 'Actions', render: (v: AdminVendorAccount) => (
-      <div className="flex gap-2">
-        {!v.is_approved && <button onClick={(e) => { e.stopPropagation(); setActionTarget(v); setActionType('approve') }} className="text-green-600 hover:underline text-xs">Approve</button>}
-        {v.is_approved && <button onClick={(e) => { e.stopPropagation(); setActionTarget(v); setActionType('reject') }} className="text-red-600 hover:underline text-xs">Reject</button>}
+      <div className="flex gap-3">
+        {!v.is_approved && (
+          <button
+            onClick={(e) => { e.stopPropagation(); setActionTarget(v); setActionType('approve') }}
+            className="text-xs font-medium uppercase tracking-wide transition-colors"
+            style={{ color: '#2e7d32' }}
+            onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
+            onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
+          >
+            Approve
+          </button>
+        )}
+        {v.is_approved && (
+          <button
+            onClick={(e) => { e.stopPropagation(); setActionTarget(v); setActionType('reject') }}
+            className="text-xs font-medium uppercase tracking-wide transition-colors"
+            style={{ color: '#c62828' }}
+            onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
+            onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
+          >
+            Revoke
+          </button>
+        )}
       </div>
     )},
   ]
 
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-6">Vendor Accounts</h1>
-      <div className="flex gap-3 mb-4">
-        <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search vendors..." className="px-4 py-2 border rounded-lg text-sm w-64" />
-        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="px-3 py-2 border rounded-lg text-sm">
-          <option value="">All</option><option value="pending">Pending</option><option value="approved">Approved</option>
+    <div className="p-8 space-y-8 max-w-7xl">
+      {/* Page Header */}
+      <div>
+        <p className="text-[10px] uppercase tracking-[0.25em] mb-2" style={{ color: 'var(--color-primary)' }}>
+          Vendor Management
+        </p>
+        <h1 className="font-headline text-4xl text-[var(--color-on-surface)]">
+          Vendor Accounts
+        </h1>
+        <p className="text-sm mt-1" style={{ color: 'var(--color-on-surface-variant)' }}>
+          Review and manage vendor approvals on the platform.
+        </p>
+      </div>
+
+      {/* Filters */}
+      <div className="flex items-center gap-4">
+        <div className="relative">
+          <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[18px]"
+            style={{ color: 'var(--color-outline)' }}>
+            search
+          </span>
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search vendors..."
+            className="pl-12 pr-4 py-3 rounded-sm text-sm w-72 focus:outline-none"
+            style={{
+              background: 'white',
+              border: '1.5px solid var(--color-outline-variant)',
+              color: 'var(--color-on-surface)',
+            }}
+            onFocus={(e) => (e.target.style.borderColor = 'var(--color-primary)')}
+            onBlur={(e) => (e.target.style.borderColor = 'var(--color-outline-variant)')}
+          />
+        </div>
+        <select
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+          className="px-4 py-3 rounded-sm text-sm focus:outline-none"
+          style={{
+            background: 'white',
+            border: '1.5px solid var(--color-outline-variant)',
+            color: 'var(--color-on-surface)',
+          }}
+          onFocus={(e) => (e.target.style.borderColor = 'var(--color-primary)')}
+          onBlur={(e) => (e.target.style.borderColor = 'var(--color-outline-variant)')}
+        >
+          <option value="">All Vendors</option>
+          <option value="pending">Pending Approval</option>
+          <option value="approved">Approved</option>
         </select>
       </div>
-      <DataTable columns={columns} data={data?.results || []} totalCount={data?.count || 0} loading={isLoading} />
-      <ConfirmModal isOpen={!!actionTarget && !!actionType} title={actionType === 'approve' ? 'Approve Vendor' : 'Reject Vendor'}
-        message={`Are you sure you want to ${actionType} ${actionTarget?.name || 'this vendor'}?`}
-        confirmLabel={actionType === 'approve' ? 'Approve' : 'Reject'} variant={actionType === 'reject' ? 'danger' : 'primary'}
-        onConfirm={handleAction} onCancel={() => { setActionTarget(null); setActionType(null) }} loading={loading} />
+
+      {/* Table */}
+      <DataTable
+        columns={columns}
+        data={data?.results || []}
+        totalCount={data?.count || 0}
+        loading={isLoading}
+      />
+
+      <ConfirmModal
+        isOpen={!!actionTarget && !!actionType}
+        title={actionType === 'approve' ? 'Approve Vendor' : 'Revoke Vendor Access'}
+        message={`Are you sure you want to ${actionType === 'approve' ? 'approve' : 'revoke access for'} ${actionTarget?.name || 'this vendor'}?`}
+        confirmLabel={actionType === 'approve' ? 'Approve' : 'Revoke'}
+        variant={actionType === 'reject' ? 'danger' : 'primary'}
+        onConfirm={handleAction}
+        onCancel={() => { setActionTarget(null); setActionType(null) }}
+        loading={loading}
+      />
     </div>
   )
 }

@@ -31,29 +31,60 @@ export function DataTable<T extends { id: number }>({ columns, data, totalCount,
     router.push(`${pathname}?${params.toString()}`)
   }
 
-  if (loading) return <p className="text-gray-500 py-8 text-center">Loading...</p>
+  if (loading) return (
+    <div className="flex items-center gap-3 py-12 justify-center"
+      style={{ background: 'white', border: '1px solid var(--color-outline-variant)', borderRadius: '2px', color: 'var(--color-on-surface-variant)' }}>
+      <span className="material-symbols-outlined text-[20px]">progress_activity</span>
+      <span className="text-sm">Loading data...</span>
+    </div>
+  )
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div className="rounded-sm overflow-hidden"
+      style={{ background: 'white', border: '1px solid var(--color-outline-variant)', boxShadow: 'var(--shadow-card)' }}>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b">
-            <tr>
+          <thead>
+            <tr style={{ background: 'var(--color-surface-container-low)', borderBottom: '1px solid var(--color-outline-variant)' }}>
               {columns.map((col) => (
-                <th key={col.key} className="text-left px-4 py-3 font-medium text-gray-600">{col.label}</th>
+                <th key={col.key} className="text-left px-5 py-3.5">
+                  <span className="text-[11px] uppercase tracking-widest font-medium"
+                    style={{ color: 'var(--color-on-surface-variant)' }}>
+                    {col.label}
+                  </span>
+                </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody>
             {data.length === 0 ? (
-              <tr><td colSpan={columns.length} className="px-4 py-8 text-center text-gray-500">No data found</td></tr>
+              <tr>
+                <td colSpan={columns.length} className="px-5 py-16 text-center">
+                  <span className="material-symbols-outlined text-3xl block mb-2" style={{ color: 'var(--color-outline)' }}>
+                    search_off
+                  </span>
+                  <span className="text-sm" style={{ color: 'var(--color-on-surface-variant)' }}>No records found</span>
+                </td>
+              </tr>
             ) : (
-              data.map((item) => (
-                <tr key={item.id} onClick={() => onRowClick?.(item)}
-                  className={`hover:bg-gray-50 ${onRowClick ? 'cursor-pointer' : ''}`}>
+              data.map((item, idx) => (
+                <tr
+                  key={item.id}
+                  onClick={() => onRowClick?.(item)}
+                  className={`transition-colors ${onRowClick ? 'cursor-pointer' : ''}`}
+                  style={{
+                    borderBottom: idx < data.length - 1 ? '1px solid var(--color-outline-variant)' : 'none',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-container-low)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = 'white')}
+                >
                   {columns.map((col) => (
-                    <td key={col.key} className="px-4 py-3">
-                      {col.render ? col.render(item) : (item as Record<string, unknown>)[col.key] as React.ReactNode}
+                    <td key={col.key} className="px-5 py-4">
+                      {col.render ? col.render(item) : (
+                        <span style={{ color: 'var(--color-on-surface)' }}>
+                          {(item as Record<string, unknown>)[col.key] as React.ReactNode}
+                        </span>
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -62,13 +93,36 @@ export function DataTable<T extends { id: number }>({ columns, data, totalCount,
           </tbody>
         </table>
       </div>
+
+      {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between px-4 py-3 border-t">
-          <span className="text-sm text-gray-500">{totalCount} total</span>
-          <div className="flex gap-2">
-            <button onClick={() => goToPage(currentPage - 1)} disabled={currentPage <= 1} className="px-3 py-1 border rounded text-sm disabled:opacity-30">Prev</button>
-            <span className="px-3 py-1 text-sm text-gray-600">{currentPage}/{totalPages}</span>
-            <button onClick={() => goToPage(currentPage + 1)} disabled={currentPage >= totalPages} className="px-3 py-1 border rounded text-sm disabled:opacity-30">Next</button>
+        <div className="flex items-center justify-between px-5 py-4"
+          style={{ borderTop: '1px solid var(--color-outline-variant)', background: 'var(--color-surface-container-low)' }}>
+          <span className="text-[11px] uppercase tracking-widest" style={{ color: 'var(--color-on-surface-variant)' }}>
+            {totalCount} records
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage <= 1}
+              className="flex items-center gap-1 px-3 py-1.5 rounded-sm text-xs uppercase tracking-widest transition-all disabled:opacity-30"
+              style={{ border: '1.5px solid var(--color-outline-variant)', color: 'var(--color-on-surface-variant)' }}
+            >
+              <span className="material-symbols-outlined text-[14px]">arrow_back</span>
+              Prev
+            </button>
+            <span className="px-3 py-1.5 text-[11px] uppercase tracking-widest" style={{ color: 'var(--color-on-surface-variant)' }}>
+              {currentPage} / {totalPages}
+            </span>
+            <button
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage >= totalPages}
+              className="flex items-center gap-1 px-3 py-1.5 rounded-sm text-xs uppercase tracking-widest transition-all disabled:opacity-30"
+              style={{ border: '1.5px solid var(--color-outline-variant)', color: 'var(--color-on-surface-variant)' }}
+            >
+              Next
+              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </button>
           </div>
         </div>
       )}

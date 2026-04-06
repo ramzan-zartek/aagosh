@@ -41,43 +41,181 @@ export default function AdminBannersPage() {
     try { await adminService.deleteBanner(id); mutate(swrKey) } catch {}
   }
 
+  const inputStyle = {
+    background: 'var(--color-surface-container-low)',
+    border: '1.5px solid var(--color-outline-variant)',
+    color: 'var(--color-on-surface)',
+  }
+
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Banners</h1>
-        <button onClick={() => setShowAdd(!showAdd)} className="px-4 py-2 bg-gray-900 text-white rounded-lg text-sm">+ Add Banner</button>
+    <div className="p-8 space-y-8 max-w-5xl">
+      {/* Page Header */}
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.25em] mb-2" style={{ color: 'var(--color-primary)' }}>
+            Visual Merchandising
+          </p>
+          <h1 className="font-headline text-4xl text-[var(--color-on-surface)]">
+            Banners
+          </h1>
+          <p className="text-sm mt-1" style={{ color: 'var(--color-on-surface-variant)' }}>
+            Manage promotional banners displayed across the platform.
+          </p>
+        </div>
+        <button
+          onClick={() => setShowAdd(!showAdd)}
+          className="btn-gold flex items-center gap-2 px-5 py-2.5 rounded-sm text-xs tracking-widest uppercase mt-1"
+        >
+          <span className="material-symbols-outlined text-[16px]">add</span>
+          Add Banner
+        </button>
       </div>
+
+      {/* Add Banner Form */}
       {showAdd && (
-        <div className="mb-4 bg-white rounded-xl border p-5 space-y-3">
-          <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Banner title" className="w-full px-3 py-2 border rounded-lg text-sm" />
-          <input type="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="Link URL (optional)" className="w-full px-3 py-2 border rounded-lg text-sm" />
-          <div><input ref={fileRef} type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] || null)} className="text-sm" /></div>
-          <button onClick={handleAdd} disabled={loading || !title || !file} className="px-4 py-2 bg-gray-900 text-white rounded-lg text-sm disabled:opacity-50">
-            {loading ? 'Uploading...' : 'Add Banner'}
-          </button>
+        <div className="p-6 rounded-sm space-y-5"
+          style={{ background: 'white', border: '1px solid var(--color-outline-variant)', boxShadow: 'var(--shadow-card)' }}>
+          <h3 className="font-headline text-xl text-[var(--color-on-surface)]">New Banner</h3>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[11px] uppercase tracking-widest mb-2"
+                style={{ color: 'var(--color-on-surface-variant)' }}>
+                Banner Title
+              </label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g., Summer Collection"
+                className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial"
+                style={inputStyle}
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] uppercase tracking-widest mb-2"
+                style={{ color: 'var(--color-on-surface-variant)' }}>
+                Link URL (optional)
+              </label>
+              <input
+                type="url"
+                value={link}
+                onChange={(e) => setLink(e.target.value)}
+                placeholder="https://..."
+                className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial"
+                style={inputStyle}
+              />
+            </div>
+          </div>
+
+          {/* File Upload */}
+          <div>
+            <label className="block text-[11px] uppercase tracking-widest mb-2"
+              style={{ color: 'var(--color-on-surface-variant)' }}>
+              Banner Image
+            </label>
+            <div
+              className="relative flex items-center gap-4 px-4 py-3 rounded-sm cursor-pointer"
+              style={{ background: 'var(--color-surface-container-low)', border: '1.5px dashed var(--color-outline-variant)' }}
+              onClick={() => fileRef.current?.click()}
+            >
+              <span className="material-symbols-outlined text-[20px]" style={{ color: 'var(--color-outline)' }}>
+                upload_file
+              </span>
+              <span className="text-sm" style={{ color: file ? 'var(--color-on-surface)' : 'var(--color-outline)' }}>
+                {file ? file.name : 'Click to select an image...'}
+              </span>
+              <input ref={fileRef} type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] || null)} className="hidden" />
+            </div>
+          </div>
+
+          <div className="flex gap-4 pt-2">
+            <button
+              onClick={handleAdd}
+              disabled={loading || !title || !file}
+              className="btn-gold px-6 py-2.5 rounded-sm text-xs tracking-widest uppercase disabled:opacity-50"
+            >
+              {loading ? 'Uploading...' : 'Upload Banner'}
+            </button>
+            <button
+              onClick={() => setShowAdd(false)}
+              className="btn-ghost px-6 py-2.5 rounded-sm text-xs tracking-widest uppercase"
+            >
+              Cancel
+            </button>
+          </div>
         </div>
       )}
-      {isLoading ? <p className="text-gray-500 py-8 text-center">Loading...</p> : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      {/* Banners Grid */}
+      {isLoading ? (
+        <div className="flex items-center gap-3 py-12 justify-center" style={{ color: 'var(--color-on-surface-variant)' }}>
+          <span className="material-symbols-outlined text-[20px]">progress_activity</span>
+          <span className="text-sm">Loading banners...</span>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {banners?.map((banner: AdminBanner) => (
-            <div key={banner.id} className="bg-white rounded-xl border overflow-hidden">
-              <div className="relative aspect-[3/1] bg-gray-100">
+            <div key={banner.id} className="rounded-sm overflow-hidden"
+              style={{ background: 'white', border: '1px solid var(--color-outline-variant)', boxShadow: 'var(--shadow-card)' }}>
+              {/* Banner Image */}
+              <div className="relative aspect-[3/1]" style={{ background: 'var(--color-surface-container-low)' }}>
                 <Image src={banner.image} alt={banner.title} fill unoptimized className="object-cover" />
+                {/* Status overlay */}
+                {!banner.is_active && (
+                  <div className="absolute inset-0 flex items-center justify-center"
+                    style={{ background: 'rgba(0,0,0,0.4)' }}>
+                    <span className="text-[11px] uppercase tracking-widest text-white px-3 py-1.5 rounded-sm"
+                      style={{ background: 'rgba(0,0,0,0.5)' }}>
+                      Inactive
+                    </span>
+                  </div>
+                )}
               </div>
-              <div className="p-4 flex items-center justify-between">
+
+              {/* Banner Info */}
+              <div className="px-5 py-4 flex items-center justify-between">
                 <div>
-                  <p className="font-medium text-sm">{banner.title}</p>
-                  {banner.link && <p className="text-xs text-gray-500 truncate max-w-[200px]">{banner.link}</p>}
+                  <p className="font-medium text-sm text-[var(--color-on-surface)]">{banner.title}</p>
+                  {banner.link && (
+                    <p className="text-[11px] mt-0.5 truncate max-w-[200px]" style={{ color: 'var(--color-on-surface-variant)' }}>
+                      {banner.link}
+                    </p>
+                  )}
                 </div>
-                <div className="flex gap-2">
-                  <button onClick={() => handleToggle(banner)} className={`text-xs px-2 py-1 rounded ${banner.is_active ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => handleToggle(banner)}
+                    className={`px-3 py-1.5 rounded-sm text-[11px] uppercase tracking-wide font-medium transition-all ${
+                      banner.is_active ? 'badge-published' : 'badge-draft'
+                    }`}
+                  >
                     {banner.is_active ? 'Active' : 'Inactive'}
                   </button>
-                  <button onClick={() => handleDelete(banner.id)} className="text-xs text-red-600 hover:underline">Delete</button>
+                  <button
+                    onClick={() => handleDelete(banner.id)}
+                    className="text-[11px] uppercase tracking-widest transition-colors"
+                    style={{ color: 'var(--color-error)' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
+                    onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
+                  >
+                    Delete
+                  </button>
                 </div>
               </div>
             </div>
           ))}
+
+          {banners?.length === 0 && (
+            <div className="col-span-2 py-16 text-center rounded-sm"
+              style={{ background: 'var(--color-surface-container-low)', border: '1px dashed var(--color-outline-variant)' }}>
+              <span className="material-symbols-outlined text-4xl block mb-3" style={{ color: 'var(--color-outline)' }}>
+                image
+              </span>
+              <p className="text-sm" style={{ color: 'var(--color-on-surface-variant)' }}>
+                No banners yet. Add your first banner above.
+              </p>
+            </div>
+          )}
         </div>
       )}
     </div>
