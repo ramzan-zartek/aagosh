@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { ContactSection } from '@/components/detail/contact-section'
 import { ConciergeModal } from '@/components/detail/concierge-modal'
 import { RelatedListings } from '@/components/detail/related-listings'
@@ -11,6 +11,13 @@ import type { VenueDetail, VenueListItem } from '@/types'
 export function VenueDetailClient({ venue, category, related }: { venue: VenueDetail; category: string; related: VenueListItem[] }) {
   const [conciergeOpen, setConciergeOpen] = useState(false)
   const { withAuth } = useLoginGate()
+
+  const openConcierge = useCallback(() => setConciergeOpen(true), [])
+
+  useEffect(() => {
+    window.addEventListener('open-concierge-modal', openConcierge)
+    return () => window.removeEventListener('open-concierge-modal', openConcierge)
+  }, [openConcierge])
 
   const handleCall = () => {
     withAuth(async () => {
