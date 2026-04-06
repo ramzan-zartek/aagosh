@@ -18,7 +18,7 @@ export function ListingCard({ item, type, categorySlug }: ListingCardProps) {
   return (
     <article className="group relative">
       <Link href={href} className="block">
-        <div className="overflow-hidden rounded-md aspect-[4/5] bg-[var(--color-surface-container-low)] mb-6">
+        <div className="relative overflow-hidden rounded-md aspect-[4/5] bg-[var(--color-surface-container-low)] mb-6">
           {item.primary_image ? (
             <Image
               src={getImageUrl(item.primary_image.image)}
