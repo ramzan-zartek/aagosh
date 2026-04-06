@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Image from 'next/image'
 import type { Banner } from '@/types'
 import { getImageUrl } from '@/utils/image'
 
@@ -27,12 +26,10 @@ export function BannerCarousel({ banners }: { banners: Banner[] }) {
         <div className="w-full md:w-1/2 relative">
           <div className="relative z-10 rounded-xl overflow-hidden shadow-2xl aspect-[4/3]">
             <a href={banner.link || '#'} target={banner.link ? '_blank' : undefined} rel="noopener">
-              <Image
+              <img
                 src={getImageUrl(banner.image)}
                 alt={banner.title}
-                fill
-                className="object-cover"
-                unoptimized
+                className="w-full h-full object-cover"
               />
             </a>
           </div>

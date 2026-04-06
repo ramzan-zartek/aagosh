@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useRef } from 'react'
-import Image from 'next/image'
 import useSWR, { mutate } from 'swr'
 import { getImageUrl } from '@/utils/image'
 import { adminService } from '@/services/api/admin-service'
@@ -152,7 +151,7 @@ export default function AdminBannersPage() {
               style={{ background: 'white', border: '1px solid var(--color-outline-variant)', boxShadow: 'var(--shadow-card)' }}>
               {/* Banner Image */}
               <div className="relative aspect-[3/1]" style={{ background: 'var(--color-surface-container-low)' }}>
-                <Image src={getImageUrl(banner.image)} alt={banner.title} fill unoptimized className="object-cover" />
+                <img src={getImageUrl(banner.image)} alt={banner.title} className="w-full h-full object-cover" />
                 {/* Status overlay */}
                 {!banner.is_active && (
                   <div className="absolute inset-0 flex items-center justify-center"

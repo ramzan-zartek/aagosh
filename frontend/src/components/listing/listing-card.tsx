@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import type { VenueListItem, VendorListItem } from '@/types'
 import { getImageUrl } from '@/utils/image'
 
@@ -20,12 +19,10 @@ export function ListingCard({ item, type, categorySlug }: ListingCardProps) {
       <Link href={href} className="block">
         <div className="relative overflow-hidden rounded-md aspect-[4/5] bg-[var(--color-surface-container-low)] mb-6">
           {item.primary_image ? (
-            <Image
+            <img
               src={getImageUrl(item.primary_image.image)}
               alt={item.title}
-              fill
-              className="object-cover group-hover:scale-110 transition-transform duration-700"
-              unoptimized
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-[var(--color-outline)]">

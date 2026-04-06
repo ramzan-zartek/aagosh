@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { getImageUrl } from '@/utils/image'
 
 interface ImageGalleryProps {
@@ -27,12 +26,10 @@ export function ImageGallery({ images, alt }: ImageGalleryProps) {
     <section className="grid grid-cols-12 gap-3 md:gap-4 h-auto md:h-[520px] lg:h-[620px]">
       {/* Main image */}
       <div className="col-span-12 md:col-span-8 overflow-hidden rounded-xl group relative h-64 md:h-full">
-        <Image
+        <img
           src={getImageUrl(images[selected].image)}
           alt={`${alt} - Image ${selected + 1}`}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-          unoptimized
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-black/5" />
       </div>
@@ -49,7 +46,7 @@ export function ImageGallery({ images, alt }: ImageGalleryProps) {
                 onClick={() => setSelected(idx)}
                 className="relative overflow-hidden rounded-xl col-span-2 md:col-span-1 h-full"
               >
-                <Image src={getImageUrl(img.image)} alt="" fill className="object-cover" unoptimized />
+                <img src={getImageUrl(img.image)} alt="" className="w-full h-full object-cover" />
                 {isLast && (
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center cursor-pointer">
                     <span className="text-white font-headline italic text-xl md:text-2xl">
@@ -70,11 +67,11 @@ export function ImageGallery({ images, alt }: ImageGalleryProps) {
             <button
               key={img.id}
               onClick={() => setSelected(i)}
-              className={`relative shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition-colors ${
+              className={`shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition-colors ${
                 i === selected ? 'border-[var(--color-primary)]' : 'border-transparent'
               }`}
             >
-              <Image src={getImageUrl(img.image)} alt="" fill className="object-cover" unoptimized />
+              <img src={getImageUrl(img.image)} alt="" className="w-full h-full object-cover" />
             </button>
           ))}
         </div>
