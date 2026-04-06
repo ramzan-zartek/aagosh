@@ -6,9 +6,10 @@ const STATUS_STYLES: Record<string, string> = {
 }
 
 export function ListingStatusBadge({ status }: { status: string }) {
+  const s = status || 'draft'
   return (
-    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${STATUS_STYLES[status] || STATUS_STYLES.draft}`}>
-      {status.charAt(0).toUpperCase() + status.slice(1).replace('_', ' ')}
+    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${STATUS_STYLES[s] || STATUS_STYLES.draft}`}>
+      {s.charAt(0).toUpperCase() + s.slice(1).replace('_', ' ')}
     </span>
   )
 }
