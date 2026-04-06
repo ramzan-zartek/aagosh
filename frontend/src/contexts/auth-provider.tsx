@@ -2,12 +2,13 @@
 
 import { createContext, useState, useCallback, useEffect, ReactNode } from 'react'
 import type { User, AuthTokens } from '@/types'
+import { authService } from '@/services/api/auth-service'
 
 export interface AuthContextType {
   user: User | null
   tokens: AuthTokens | null
   login: (user: User, tokens: AuthTokens) => void
-  logout: () => void
+  logout: () => Promise<void>
   isAuthenticated: boolean
 }
 
@@ -15,7 +16,7 @@ export const AuthContext = createContext<AuthContextType>({
   user: null,
   tokens: null,
   login: () => {},
-  logout: () => {},
+  logout: async () => {},
   isAuthenticated: false,
 })
 
@@ -42,7 +43,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem('user', JSON.stringify(user))
   }, [])
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    const refreshToken = localStorage.getItem('refresh_token')
+    if (refreshToken) {
+      try { await authService.logout(refreshToken) } catch {}
+    }
     setUser(null)
     setTokens(null)
     localStorage.removeItem('access_token')

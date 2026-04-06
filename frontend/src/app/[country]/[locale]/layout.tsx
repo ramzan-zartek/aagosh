@@ -5,6 +5,7 @@ import { SUPPORTED_LOCALES } from '@/constants'
 import { AuthProvider } from '@/contexts/auth-provider'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
+import { LoginModal } from '@/components/auth/login-modal'
 
 export default async function LocaleLayout({
   children,
@@ -26,6 +27,7 @@ export default async function LocaleLayout({
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        <LoginModal />
       </AuthProvider>
     </NextIntlClientProvider>
   )
