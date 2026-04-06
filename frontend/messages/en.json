@@ -19,7 +19,10 @@
     "budget": "Budget",
     "capacity": "Capacity",
     "rooms": "Rooms",
-    "verified": "Verified"
+    "verified": "Verified",
+    "city": "City",
+    "subcategory": "Sub-category",
+    "featured": "Featured"
   },
   "home": {
     "heroTitle": "Find the Perfect Venue & Vendors for Your Event",

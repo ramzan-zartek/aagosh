@@ -26,6 +26,8 @@ export default async function VenueCategoryPage({
 
   const filters: VenueFilters = {
     category,
+    city: sp.city,
+    subcategory: sp.subcategory,
     search: sp.search,
     budget_min: sp.budget_min ? Number(sp.budget_min) : undefined,
     budget_max: sp.budget_max ? Number(sp.budget_max) : undefined,
@@ -47,7 +49,7 @@ export default async function VenueCategoryPage({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <h1 className="text-2xl font-bold mb-6">{title}</h1>
       <div className="flex flex-col lg:flex-row gap-8">
-        <FilterSidebar config={{ budget: true, capacity: true, rooms: true, rating: true }} />
+        <FilterSidebar config={{ budget: true, capacity: true, rooms: true, rating: true, city: true, subcategory: true, featured: true, type: 'venue' }} />
         <div className="flex-1">
           <SortBar count={data.count} />
           <ListingGrid items={data.results} type="venue" categorySlug={category} />

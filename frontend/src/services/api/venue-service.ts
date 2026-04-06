@@ -12,6 +12,7 @@ export interface VenueFilters {
   capacity_max?: number
   rooms_min?: number
   rating_min?: number
+  is_featured?: boolean
   ordering?: string
   search?: string
   page?: number
