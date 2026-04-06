@@ -34,12 +34,6 @@ export default function AdminCitiesPage() {
     try { await adminService.deleteCity(citySlug); mutate(swrKey) } catch {}
   }
 
-  const inputStyle = {
-    background: 'var(--color-surface-container-low)',
-    border: '1.5px solid var(--color-outline-variant)',
-    color: 'var(--color-on-surface)',
-  }
-
   return (
     <div className="p-8 space-y-8 max-w-4xl">
       {/* Page Header */}
@@ -79,8 +73,7 @@ export default function AdminCitiesPage() {
                 type="text"
                 value={name}
                 onChange={(e) => { setName(e.target.value); setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')) }}
-                className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial"
-                style={inputStyle}
+                className="input-admin w-full"
                 placeholder="e.g., Mumbai"
               />
             </div>
@@ -93,8 +86,7 @@ export default function AdminCitiesPage() {
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial"
-                style={inputStyle}
+                className="input-admin w-full"
               />
             </div>
             <button

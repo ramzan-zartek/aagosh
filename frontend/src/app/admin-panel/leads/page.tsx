@@ -79,12 +79,6 @@ export default function AdminLeadsPage() {
     { key: 'created_at', label: 'Date', render: (l: AdminLead) => new Date(l.created_at).toLocaleDateString('en-IN') },
   ]
 
-  const inputStyle = {
-    background: 'var(--color-surface-container-low)',
-    border: '1.5px solid var(--color-outline-variant)',
-    color: 'var(--color-on-surface)',
-  }
-
   return (
     <div className="p-8 space-y-8 max-w-7xl">
       {/* Page Header */}
@@ -112,15 +106,13 @@ export default function AdminLeadsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name or phone..."
-            className="pl-12 pr-4 py-3 rounded-sm text-sm w-64 focus:outline-none input-editorial"
-            style={inputStyle}
+            className="input-admin w-full pl-12"
           />
         </div>
         <select
           value={methodFilter}
           onChange={(e) => setMethodFilter(e.target.value)}
-          className="px-4 py-3 rounded-sm text-sm focus:outline-none input-editorial"
-          style={inputStyle}
+          className="input-admin w-full"
         >
           <option value="">All Channels</option>
           <option value="call">Call</option>
@@ -130,8 +122,7 @@ export default function AdminLeadsPage() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-4 py-3 rounded-sm text-sm focus:outline-none input-editorial"
-          style={inputStyle}
+          className="input-admin w-full"
         >
           <option value="">All Status</option>
           <option value="new">New</option>
@@ -226,8 +217,7 @@ export default function AdminLeadsPage() {
                   <select
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial"
-                    style={{ background: 'var(--color-surface-container-low)', border: '1.5px solid var(--color-outline-variant)', color: 'var(--color-on-surface)' }}
+                    className="input-admin w-full"
                   >
                     <option value="new">New</option>
                     <option value="in_progress">In Progress</option>
@@ -243,8 +233,7 @@ export default function AdminLeadsPage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     rows={3}
-                    className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial resize-none"
-                    style={{ background: 'var(--color-surface-container-low)', border: '1.5px solid var(--color-outline-variant)', color: 'var(--color-on-surface)' }}
+                    className="input-admin w-full resize-none"
                     placeholder="Add internal notes..."
                   />
                 </div>

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { venueService } from '@/services/api/venue-service'
 import { generateListingJsonLd } from '@/utils/seo'
 import { ImageGallery } from '@/components/shared/ui/image-gallery'
-import { VenueDetailClient } from './client'
+import { VenueDetailClient, VenueStickyBar } from './client'
 import type { VenueListItem } from '@/types'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -153,32 +153,7 @@ export default async function VenueDetailPage({ params }: { params: Promise<{ ca
       </main>
 
       {/* Sticky Lead Footer */}
-      <div className="fixed bottom-0 w-full z-50 bg-[var(--color-surface)]/90 backdrop-blur-xl py-3 md:py-4 px-4 sm:px-6 lg:px-8 border-t border-[var(--color-outline-variant)]/10 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
-          {venue.budget_min && (
-            <div className="hidden md:block">
-              <span className="text-xs uppercase tracking-widest text-[var(--color-on-surface-variant)] block mb-1">Estimated Base Rate</span>
-              <span className="font-headline text-xl md:text-2xl text-amber-900">
-                ₹{Number(venue.budget_min).toLocaleString('en-IN')}
-                <span className="text-sm font-body font-normal text-[var(--color-on-surface-variant)]"> / event</span>
-              </span>
-            </div>
-          )}
-          <div className="flex items-center gap-3 md:gap-4 w-full md:w-auto">
-            <button className="btn-ghost flex-1 md:flex-none flex items-center justify-center gap-2 px-4 md:px-6 py-3 rounded-sm text-xs uppercase tracking-widest">
-              <span className="material-symbols-outlined text-sm">call</span>
-              Call
-            </button>
-            <button className="flex-1 md:flex-none flex items-center justify-center gap-2 border border-[#25D366]/30 text-[#075E54] px-4 md:px-6 py-3 rounded-sm text-xs uppercase tracking-widest hover:bg-[#25D366]/5 transition-colors">
-              <span className="material-symbols-outlined text-sm">chat</span>
-              WhatsApp
-            </button>
-            <button className="btn-gold flex-[2] md:flex-none px-6 md:px-10 py-3 rounded-sm text-xs tracking-widest shadow-lg shadow-[var(--color-primary)]/20">
-              Get Lowest Rate
-            </button>
-          </div>
-        </div>
-      </div>
+      <VenueStickyBar venue={venue} />
     </>
   )
 }

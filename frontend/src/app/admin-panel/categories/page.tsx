@@ -54,12 +54,6 @@ export default function AdminCategoriesPage() {
     try { await adminService.updateCategory(cat.slug, { is_active: !cat.is_active }); mutate(swrKey) } catch {}
   }
 
-  const inputStyle = {
-    background: 'var(--color-surface-container-low)',
-    border: '1.5px solid var(--color-outline-variant)',
-    color: 'var(--color-on-surface)',
-  }
-
   return (
     <div className="p-8 space-y-8 max-w-4xl">
       {/* Page Header */}
@@ -133,8 +127,7 @@ export default function AdminCategoriesPage() {
                 type="text"
                 value={newName}
                 onChange={(e) => { setNewName(e.target.value); setNewSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')) }}
-                className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial"
-                style={inputStyle}
+                className="input-admin w-full"
                 placeholder="e.g., Wedding Venues"
               />
             </div>
@@ -147,8 +140,7 @@ export default function AdminCategoriesPage() {
                 type="text"
                 value={newSlug}
                 onChange={(e) => setNewSlug(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial"
-                style={inputStyle}
+                className="input-admin w-full"
               />
             </div>
             <button
@@ -224,16 +216,14 @@ export default function AdminCategoriesPage() {
                     value={subName}
                     onChange={(e) => { setSubName(e.target.value); setSubSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')) }}
                     placeholder="Sub-category name"
-                    className="flex-1 px-4 py-2 rounded-sm text-sm focus:outline-none input-editorial"
-                    style={inputStyle}
+                    className="input-admin w-full"
                   />
                   <input
                     type="text"
                     value={subSlug}
                     onChange={(e) => setSubSlug(e.target.value)}
                     placeholder="slug"
-                    className="flex-1 px-4 py-2 rounded-sm text-sm focus:outline-none input-editorial"
-                    style={inputStyle}
+                    className="input-admin w-full"
                   />
                   <button
                     onClick={() => handleAddSubCategory(cat.id)}

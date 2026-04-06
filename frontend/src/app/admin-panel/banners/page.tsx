@@ -41,12 +41,6 @@ export default function AdminBannersPage() {
     try { await adminService.deleteBanner(id); mutate(swrKey) } catch {}
   }
 
-  const inputStyle = {
-    background: 'var(--color-surface-container-low)',
-    border: '1.5px solid var(--color-outline-variant)',
-    color: 'var(--color-on-surface)',
-  }
-
   return (
     <div className="p-8 space-y-8 max-w-5xl">
       {/* Page Header */}
@@ -87,8 +81,7 @@ export default function AdminBannersPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Summer Collection"
-                className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial"
-                style={inputStyle}
+                className="input-admin w-full"
               />
             </div>
             <div>
@@ -101,8 +94,7 @@ export default function AdminBannersPage() {
                 value={link}
                 onChange={(e) => setLink(e.target.value)}
                 placeholder="https://..."
-                className="w-full px-4 py-2.5 rounded-sm text-sm focus:outline-none input-editorial"
-                style={inputStyle}
+                className="input-admin w-full"
               />
             </div>
           </div>
