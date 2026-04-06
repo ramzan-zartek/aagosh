@@ -18,4 +18,10 @@ export const authService = {
 
   logout: (refresh: string) =>
     apiClient.post('/auth/logout/', { refresh }),
+
+  vendorRegister: (email: string, password: string, name: string) =>
+    apiClient.post<{ message: string; user: User }>('/auth/vendor/register/', { email, password, name }),
+
+  vendorLogin: (email: string, password: string) =>
+    apiClient.post<{ user: User; tokens: AuthTokens }>('/auth/vendor/login/', { email, password }),
 }
