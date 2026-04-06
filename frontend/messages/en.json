@@ -47,7 +47,8 @@
   },
   "auth": {
     "loginTitle": "Login to Continue",
-    "loginSubtitle": "Enter your mobile number to view contact details",
+    "loginSubtitle": "Enter your details to view contact information",
+    "namePlaceholder": "Enter your name",
     "phonePlaceholder": "Enter mobile number",
     "otpPlaceholder": "Enter OTP",
     "sendOtp": "Send OTP",

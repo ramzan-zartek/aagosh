@@ -9,6 +9,7 @@ class OTPRequestSerializer(serializers.Serializer):
 class OTPVerifySerializer(serializers.Serializer):
     phone = serializers.CharField(max_length=15)
     otp = serializers.CharField(max_length=6)
+    name = serializers.CharField(max_length=255, required=False, default='')
 
 
 class VendorRegisterSerializer(serializers.Serializer):

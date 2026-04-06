@@ -10,8 +10,8 @@ export const authService = {
   requestOTP: (phone: string) =>
     apiClient.post<{ message: string }>('/auth/otp/request/', { phone }),
 
-  verifyOTP: (phone: string, otp: string) =>
-    apiClient.post<OTPVerifyResponse>('/auth/otp/verify/', { phone, otp }),
+  verifyOTP: (phone: string, otp: string, name?: string) =>
+    apiClient.post<OTPVerifyResponse>('/auth/otp/verify/', { phone, otp, name }),
 
   getMe: () =>
     apiClient.get<User>('/auth/me/'),

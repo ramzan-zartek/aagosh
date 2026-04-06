@@ -34,6 +34,7 @@ class AuthViewSet(viewsets.ViewSet):
         result = verify_otp(
             serializer.validated_data['phone'],
             serializer.validated_data['otp'],
+            serializer.validated_data.get('name', ''),
         )
         if result is None:
             return Response({'error': 'Invalid OTP'}, status=status.HTTP_400_BAD_REQUEST)

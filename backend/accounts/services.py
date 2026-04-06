@@ -19,15 +19,18 @@ def request_otp(phone):
     return True
 
 
-def verify_otp(phone, otp):
+def verify_otp(phone, otp, name=''):
     """Verify OTP and return or create user with tokens."""
     if otp != FIXED_OTP:
         return None
 
     user, created = CustomUser.objects.get_or_create(
         phone=phone,
-        defaults={'role': CustomUser.Role.USER}
+        defaults={'role': CustomUser.Role.USER, 'name': name}
     )
+    if not created and name and not user.name:
+        user.name = name
+        user.save(update_fields=['name', 'updated_at'])
     tokens = get_tokens_for_user(user)
     return {'user': user, 'tokens': tokens, 'created': created}
 

@@ -9,6 +9,7 @@ export function LoginModal() {
   const t = useTranslations('auth')
   const { login } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
+  const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [otp, setOtp] = useState('')
   const [step, setStep] = useState<'phone' | 'otp'>('phone')
@@ -18,6 +19,7 @@ export function LoginModal() {
   const openModal = useCallback(() => {
     setIsOpen(true)
     setStep('phone')
+    setName('')
     setPhone('')
     setOtp('')
     setError('')
@@ -29,7 +31,7 @@ export function LoginModal() {
   }, [openModal])
 
   const handleSendOTP = async () => {
-    if (!phone.trim()) return
+    if (!name.trim() || !phone.trim()) return
     setLoading(true)
     setError('')
     try {
@@ -47,7 +49,7 @@ export function LoginModal() {
     setLoading(true)
     setError('')
     try {
-      const { data } = await authService.verifyOTP(phone, otp)
+      const { data } = await authService.verifyOTP(phone, otp, name)
       login(data.user, data.tokens)
       setIsOpen(false)
     } catch {
@@ -82,6 +84,13 @@ export function LoginModal() {
         {step === 'phone' ? (
           <div className="space-y-3">
             <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={t('namePlaceholder')}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+            />
+            <input
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
@@ -91,7 +100,7 @@ export function LoginModal() {
             />
             <button
               onClick={handleSendOTP}
-              disabled={loading || !phone.trim()}
+              disabled={loading || !phone.trim() || !name.trim()}
               className="w-full py-2 bg-[var(--color-primary)] text-white rounded-lg hover:bg-[var(--color-primary-light)] disabled:opacity-50 transition"
             >
               {loading ? '...' : t('sendOtp')}
