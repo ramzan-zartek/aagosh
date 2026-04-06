@@ -32,7 +32,7 @@ INSTALLED_APPS = [
     # Local apps — uncomment as each app is created
     'accounts',      # Added when app is created
     # 'categories',    # Added when app is created
-    # 'cities',        # Added when app is created
+    'cities',        # Added when app is created
     # 'venues',        # Added when app is created
     # 'vendors',       # Added when app is created
     # 'leads',         # Added when app is created
