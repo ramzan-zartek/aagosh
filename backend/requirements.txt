@@ -1,0 +1,13 @@
+django>=5.2,<6.0
+djangorestframework>=3.16,<4.0
+djangorestframework-simplejwt>=5.3,<6.0
+dj-rest-auth>=7.0,<8.0
+django-allauth>=65.0,<66.0
+django-filter>=24.0,<25.0
+django-cors-headers>=4.4,<5.0
+drf-spectacular>=0.28,<1.0
+python-decouple>=3.8,<4.0
+psycopg2-binary>=2.9,<3.0
+django-storages>=1.14,<2.0
+boto3>=1.35,<2.0
+Pillow>=11.0,<12.0
