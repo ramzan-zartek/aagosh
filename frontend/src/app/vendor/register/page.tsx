@@ -23,8 +23,9 @@ export default function VendorRegisterPage() {
     try {
       await authService.vendorRegister(email, password, name)
       setSuccess(true)
-    } catch (err: any) {
-      const data = err.response?.data
+    } catch (err) {
+      const e = err as { response?: { data?: { email?: string[]; error?: string } } }
+      const data = e.response?.data
       const msg = data?.email?.[0] || data?.error || 'Registration failed'
       setError(msg)
     } finally {

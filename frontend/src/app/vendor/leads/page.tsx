@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import useSWR from 'swr'
 import { vendorLeadService } from '@/services/api/vendor-lead-service'
-import type { VendorLeadItem, VendorLeadDetail } from '@/types/vendor-portal'
+import type { VendorLeadItem } from '@/types/vendor-portal'
 
 const METHOD_LABELS: Record<string, string> = { call: '📞 Call', whatsapp: '💬 WhatsApp', concierge: '🎯 Concierge' }
 const STATUS_STYLES: Record<string, string> = { new: 'bg-blue-50 text-blue-700', in_progress: 'bg-yellow-50 text-yellow-700', closed: 'bg-gray-100 text-gray-600' }

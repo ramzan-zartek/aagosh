@@ -25,8 +25,9 @@ export default function VendorLoginPage() {
       const { data } = await authService.vendorLogin(email, password)
       login(data.user, data.tokens)
       router.replace('/vendor/dashboard')
-    } catch (err: any) {
-      const msg = err.response?.data?.error || 'Invalid credentials'
+    } catch (err) {
+      const e = err as { response?: { data?: { error?: string } } }
+      const msg = e.response?.data?.error || 'Invalid credentials'
       setError(msg)
     } finally {
       setLoading(false)

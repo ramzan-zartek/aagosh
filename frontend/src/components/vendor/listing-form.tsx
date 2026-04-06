@@ -72,8 +72,9 @@ export function ListingForm({ initialData, listingType, onSubmit }: ListingFormP
       }
       await onSubmit(data)
       router.push('/vendor/listings')
-    } catch (err: any) {
-      setError(err.response?.data?.detail || err.response?.data?.slug?.[0] || 'Failed to save listing')
+    } catch (err) {
+      const e = err as { response?: { data?: { detail?: string; slug?: string[] } } }
+      setError(e.response?.data?.detail || e.response?.data?.slug?.[0] || 'Failed to save listing')
     } finally {
       setLoading(false)
     }

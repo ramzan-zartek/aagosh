@@ -43,8 +43,9 @@ export default function VendorProfilePage() {
       setCurrentPassword('')
       setNewPassword('')
       setTimeout(() => setPasswordSaved(false), 3000)
-    } catch (err: any) {
-      setPasswordError(err.response?.data?.old_password?.[0] || err.response?.data?.new_password2?.[0] || 'Failed to change password')
+    } catch (err) {
+      const e = err as { response?: { data?: { old_password?: string[]; new_password2?: string[] } } }
+      setPasswordError(e.response?.data?.old_password?.[0] || e.response?.data?.new_password2?.[0] || 'Failed to change password')
     }
     setChangingPassword(false)
   }
