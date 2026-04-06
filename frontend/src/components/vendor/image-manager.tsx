@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react'
 import Image from 'next/image'
+import { getImageUrl } from '@/utils/image'
 
 interface ManagedImage {
   id: number
@@ -42,7 +43,7 @@ export function ImageManager({ images, onUpload, onDelete }: ImageManagerProps) 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-4">
         {images.map((img) => (
           <div key={img.id} className="relative group aspect-[4/3] rounded-lg overflow-hidden bg-gray-100">
-            <Image src={img.image} alt="" fill unoptimized className="object-cover" />
+            <Image src={getImageUrl(img.image)} alt="" fill unoptimized className="object-cover" />
             {img.is_primary && (
               <span className="absolute top-1 left-1 bg-[var(--color-primary)] text-white text-xs px-1.5 py-0.5 rounded">Primary</span>
             )}

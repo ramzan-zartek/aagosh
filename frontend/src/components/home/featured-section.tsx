@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { VenueListItem, VendorListItem } from '@/types'
+import { getImageUrl } from '@/utils/image'
 
 interface FeaturedSectionProps {
   title: string
@@ -45,7 +46,7 @@ export function FeaturedSection({ title, viewAllLink, items, type }: FeaturedSec
               <div className="aspect-[4/5] overflow-hidden rounded-md relative bg-[var(--color-surface-container)]">
                 {item.primary_image ? (
                   <Image
-                    src={item.primary_image.image}
+                    src={getImageUrl(item.primary_image.image)}
                     alt={item.title}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"

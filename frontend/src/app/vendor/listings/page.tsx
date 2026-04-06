@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import useSWR from 'swr'
+import { getImageUrl } from '@/utils/image'
 import { vendorPortalService } from '@/services/api/vendor-portal-service'
 import { ListingStatusBadge } from '@/components/vendor/listing-status-badge'
 import type { VendorListing } from '@/types/vendor-portal'
@@ -115,7 +116,7 @@ export default function VendorListingsPage() {
                           {listing.images?.[0]?.image ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
-                              src={listing.images[0].image}
+                              src={getImageUrl(listing.images[0].image)}
                               alt={listing.title}
                               className="w-full h-full object-cover"
                             />

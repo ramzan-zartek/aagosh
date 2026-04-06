@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import { getImageUrl } from '@/utils/image'
 
 interface ImageGalleryProps {
   images: { id: number; image: string; is_primary: boolean; order: number }[]
@@ -27,7 +28,7 @@ export function ImageGallery({ images, alt }: ImageGalleryProps) {
       {/* Main image */}
       <div className="col-span-12 md:col-span-8 overflow-hidden rounded-xl group relative h-64 md:h-full">
         <Image
-          src={images[selected].image}
+          src={getImageUrl(images[selected].image)}
           alt={`${alt} - Image ${selected + 1}`}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -48,7 +49,7 @@ export function ImageGallery({ images, alt }: ImageGalleryProps) {
                 onClick={() => setSelected(idx)}
                 className="relative overflow-hidden rounded-xl col-span-2 md:col-span-1 h-full"
               >
-                <Image src={img.image} alt="" fill className="object-cover" unoptimized />
+                <Image src={getImageUrl(img.image)} alt="" fill className="object-cover" unoptimized />
                 {isLast && (
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center cursor-pointer">
                     <span className="text-white font-headline italic text-xl md:text-2xl">
@@ -73,7 +74,7 @@ export function ImageGallery({ images, alt }: ImageGalleryProps) {
                 i === selected ? 'border-[var(--color-primary)]' : 'border-transparent'
               }`}
             >
-              <Image src={img.image} alt="" fill className="object-cover" unoptimized />
+              <Image src={getImageUrl(img.image)} alt="" fill className="object-cover" unoptimized />
             </button>
           ))}
         </div>

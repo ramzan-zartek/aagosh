@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { VenueListItem, VendorListItem } from '@/types'
+import { getImageUrl } from '@/utils/image'
 
 interface ListingCardProps {
   item: VenueListItem | VendorListItem
@@ -20,7 +21,7 @@ export function ListingCard({ item, type, categorySlug }: ListingCardProps) {
         <div className="overflow-hidden rounded-md aspect-[4/5] bg-[var(--color-surface-container-low)] mb-6">
           {item.primary_image ? (
             <Image
-              src={item.primary_image.image}
+              src={getImageUrl(item.primary_image.image)}
               alt={item.title}
               fill
               className="object-cover group-hover:scale-110 transition-transform duration-700"

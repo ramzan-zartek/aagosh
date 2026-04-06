@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { VenueListItem, VendorListItem } from '@/types'
+import { getImageUrl } from '@/utils/image'
 
 interface RelatedListingsProps {
   title: string
@@ -25,7 +26,7 @@ export function RelatedListings({ title, items, type, categorySlug }: RelatedLis
           >
             <div className="relative w-16 h-16 rounded-md overflow-hidden shrink-0 bg-[var(--color-surface-container)]">
               {item.primary_image ? (
-                <Image src={item.primary_image.image} alt={item.title} fill className="object-cover" unoptimized />
+                <Image src={getImageUrl(item.primary_image.image)} alt={item.title} fill className="object-cover" unoptimized />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
                   <span className="material-symbols-outlined text-sm text-[var(--color-outline-variant)]">image</span>

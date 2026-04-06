@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import type { Banner } from '@/types'
+import { getImageUrl } from '@/utils/image'
 
 export function BannerCarousel({ banners }: { banners: Banner[] }) {
   const [current, setCurrent] = useState(0)
@@ -27,7 +28,7 @@ export function BannerCarousel({ banners }: { banners: Banner[] }) {
           <div className="relative z-10 rounded-xl overflow-hidden shadow-2xl aspect-[4/3]">
             <a href={banner.link || '#'} target={banner.link ? '_blank' : undefined} rel="noopener">
               <Image
-                src={banner.image}
+                src={getImageUrl(banner.image)}
                 alt={banner.title}
                 fill
                 className="object-cover"
