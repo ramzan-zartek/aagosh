@@ -1,0 +1,21 @@
+import apiClient from './axios-client'
+import type { User, AuthTokens } from '@/types'
+
+interface OTPVerifyResponse {
+  user: User
+  tokens: AuthTokens
+}
+
+export const authService = {
+  requestOTP: (phone: string) =>
+    apiClient.post<{ message: string }>('/auth/otp/request/', { phone }),
+
+  verifyOTP: (phone: string, otp: string) =>
+    apiClient.post<OTPVerifyResponse>('/auth/otp/verify/', { phone, otp }),
+
+  getMe: () =>
+    apiClient.get<User>('/auth/me/'),
+
+  logout: (refresh: string) =>
+    apiClient.post('/auth/logout/', { refresh }),
+}
