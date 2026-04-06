@@ -91,3 +91,73 @@ class UserViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [IsAdmin]
     search_fields = ['name', 'phone', 'email']
     ordering_fields = ['created_at', 'last_login']
+
+
+class AdminVendorAccountViewSet(viewsets.ReadOnlyModelViewSet):
+    """Admin: manage vendor accounts (approve/reject)."""
+    queryset = CustomUser.objects.filter(role=CustomUser.Role.VENDOR)
+    serializer_class = UserListSerializer
+    permission_classes = [IsAdmin]
+    search_fields = ['name', 'email', 'phone']
+    filterset_fields = ['is_approved', 'is_active']
+
+    @action(detail=True, methods=['post'])
+    def approve(self, request, pk=None):
+        user = self.get_object()
+        user.is_approved = True
+        user.save(update_fields=['is_approved', 'updated_at'])
+        return Response(UserSerializer(user).data)
+
+    @action(detail=True, methods=['post'])
+    def reject(self, request, pk=None):
+        user = self.get_object()
+        user.is_approved = False
+        user.is_active = False
+        user.save(update_fields=['is_approved', 'is_active', 'updated_at'])
+        return Response(UserSerializer(user).data)
+
+
+class AdminDashboardViewSet(viewsets.ViewSet):
+    """Admin: dashboard stats."""
+    permission_classes = [IsAdmin]
+
+    @action(detail=False, methods=['get'])
+    def stats(self, request):
+        from datetime import timedelta
+        from django.utils import timezone
+        from venues.models import Venue
+        from vendors.models import Vendor
+        from leads.models import Lead
+
+        today = timezone.now().date()
+        week_ago = today - timedelta(days=7)
+        month_ago = today - timedelta(days=30)
+
+        return Response({
+            'users': {
+                'total': CustomUser.objects.filter(role=CustomUser.Role.USER).count(),
+            },
+            'vendors': {
+                'total': CustomUser.objects.filter(role=CustomUser.Role.VENDOR).count(),
+                'pending': CustomUser.objects.filter(role=CustomUser.Role.VENDOR, is_approved=False).count(),
+            },
+            'venues': {
+                'total': Venue.objects.count(),
+                'published': Venue.objects.filter(status=Venue.Status.PUBLISHED).count(),
+                'pending': Venue.objects.filter(status=Venue.Status.PENDING).count(),
+            },
+            'vendor_listings': {
+                'total': Vendor.objects.count(),
+                'published': Vendor.objects.filter(status=Vendor.Status.PUBLISHED).count(),
+                'pending': Vendor.objects.filter(status=Vendor.Status.PENDING).count(),
+            },
+            'leads': {
+                'total': Lead.objects.count(),
+                'today': Lead.objects.filter(created_at__date=today).count(),
+                'this_week': Lead.objects.filter(created_at__date__gte=week_ago).count(),
+                'this_month': Lead.objects.filter(created_at__date__gte=month_ago).count(),
+                'concierge_pending': Lead.objects.filter(
+                    method=Lead.Method.CONCIERGE, status=Lead.Status.NEW
+                ).count(),
+            },
+        })
