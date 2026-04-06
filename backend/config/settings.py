@@ -34,7 +34,7 @@ INSTALLED_APPS = [
     'categories',      # Added when app is created
     'cities',        # Added when app is created
     'venues',        # Added when app is created
-    # 'vendors',       # Added when app is created
+    'vendors',        # Added when app is created
     # 'leads',         # Added when app is created
     # 'banners',       # Added when app is created
 ]
