@@ -14,7 +14,7 @@ from .serializers import (
     UserSerializer,
     UserListSerializer,
 )
-from .services import request_otp, verify_otp, register_vendor, login_vendor
+from .services import request_otp, verify_otp, register_vendor, login_vendor, login_admin
 
 
 class AuthViewSet(viewsets.ViewSet):
@@ -64,6 +64,21 @@ class AuthViewSet(viewsets.ViewSet):
             return Response({'error': 'Invalid credentials'}, status=status.HTTP_401_UNAUTHORIZED)
         if 'error' in result:
             return Response({'error': result['error']}, status=status.HTTP_403_FORBIDDEN)
+        return Response({
+            'user': UserSerializer(result['user']).data,
+            'tokens': result['tokens'],
+        }, status=status.HTTP_200_OK)
+
+    @action(detail=False, methods=['post'], url_path='admin/login')
+    def admin_login(self, request):
+        serializer = VendorLoginSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        result = login_admin(
+            serializer.validated_data['email'],
+            serializer.validated_data['password'],
+        )
+        if result is None:
+            return Response({'error': 'Invalid credentials'}, status=status.HTTP_401_UNAUTHORIZED)
         return Response({
             'user': UserSerializer(result['user']).data,
             'tokens': result['tokens'],

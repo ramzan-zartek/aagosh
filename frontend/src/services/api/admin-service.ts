@@ -35,17 +35,17 @@ export const adminService = {
   getLead: (id: number) => apiClient.get<AdminLead>(`/admin/leads/${id}/`),
   updateLead: (id: number, data: { status?: string; notes?: string }) => apiClient.patch<AdminLead>(`/admin/leads/${id}/`, data),
 
-  listBanners: () => apiClient.get<AdminBanner[]>('/admin/banners/'),
+  listBanners: () => apiClient.get<PaginatedResponse<AdminBanner>>('/admin/banners/'),
   createBanner: (data: FormData) => apiClient.post<AdminBanner>('/admin/banners/', data, { headers: { 'Content-Type': 'multipart/form-data' } }),
   updateBanner: (id: number, data: Partial<AdminBanner>) => apiClient.patch<AdminBanner>(`/admin/banners/${id}/`, data),
   deleteBanner: (id: number) => apiClient.delete(`/admin/banners/${id}/`),
 
-  listCities: () => apiClient.get<AdminCity[]>('/cities/'),
+  listCities: () => apiClient.get<PaginatedResponse<AdminCity>>('/cities/'),
   createCity: (data: { name: string; slug: string; is_active?: boolean; order?: number }) => apiClient.post<AdminCity>('/cities/', data),
   updateCity: (slug: string, data: Partial<AdminCity>) => apiClient.patch<AdminCity>(`/cities/${slug}/`, data),
   deleteCity: (slug: string) => apiClient.delete(`/cities/${slug}/`),
 
-  listCategories: (type?: 'venue' | 'vendor') => apiClient.get<AdminCategory[]>('/categories/', { params: type ? { type } : undefined }),
+  listCategories: (type?: 'venue' | 'vendor') => apiClient.get<PaginatedResponse<AdminCategory>>('/categories/', { params: type ? { type } : undefined }),
   createCategory: (data: { name: string; slug: string; type: string; order?: number; is_active?: boolean }) => apiClient.post<AdminCategory>('/categories/', data),
   updateCategory: (slug: string, data: Partial<AdminCategory>) => apiClient.patch<AdminCategory>(`/categories/${slug}/`, data),
   deleteCategory: (slug: string) => apiClient.delete(`/categories/${slug}/`),

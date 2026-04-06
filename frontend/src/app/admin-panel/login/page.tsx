@@ -24,12 +24,7 @@ export default function AdminLoginPage() {
     setLoading(true)
     setError('')
     try {
-      const { data } = await apiClient.post<{ user: User; tokens: AuthTokens }>('/auth/vendor/login/', { email, password })
-      if (data.user.role !== 'admin') {
-        setError('Access denied. Admin account required.')
-        setLoading(false)
-        return
-      }
+      const { data } = await apiClient.post<{ user: User; tokens: AuthTokens }>('/auth/admin/login/', { email, password })
       login(data.user, data.tokens)
       router.replace('/admin-panel/dashboard')
     } catch {

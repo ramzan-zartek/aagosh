@@ -9,8 +9,8 @@ import { BannerCarousel } from '@/components/home/banner-carousel'
 
 export default async function HomePage() {
   const [venueCategories, vendorCategories, featuredVenues, featuredVendors, banners] = await Promise.all([
-    categoryService.list('venue').then((r) => r.data).catch(() => []),
-    categoryService.list('vendor').then((r) => r.data).catch(() => []),
+    categoryService.list('venue').then((r) => r.data.results).catch(() => []),
+    categoryService.list('vendor').then((r) => r.data.results).catch(() => []),
     venueService.getFeatured().then((r) => r.data).catch(() => []),
     vendorService.getFeatured().then((r) => r.data).catch(() => []),
     bannerService.list().then((r) => r.data).catch(() => []),

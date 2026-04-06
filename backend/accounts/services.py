@@ -55,3 +55,14 @@ def login_vendor(email, password):
         return {'error': 'Account pending approval'}
     tokens = get_tokens_for_user(user)
     return {'user': user, 'tokens': tokens}
+
+
+def login_admin(email, password):
+    """Authenticate admin and return tokens."""
+    user = authenticate(email=email, password=password)
+    if user is None:
+        return None
+    if user.role != CustomUser.Role.ADMIN:
+        return None
+    tokens = get_tokens_for_user(user)
+    return {'user': user, 'tokens': tokens}

@@ -16,7 +16,7 @@ export default function AdminCategoriesPage() {
   const [loading, setLoading] = useState(false)
 
   const swrKey = ['admin-categories', typeFilter]
-  const { data: categories, isLoading } = useSWR(swrKey, () => adminService.listCategories(typeFilter).then((r) => r.data))
+  const { data: categories, isLoading } = useSWR(swrKey, () => adminService.listCategories(typeFilter).then((r) => r.data.results))
 
   const handleAddCategory = async () => {
     if (!newName.trim()) return

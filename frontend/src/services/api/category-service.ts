@@ -1,9 +1,9 @@
 import { serverApiClient } from './axios-client'
-import type { Category } from '@/types'
+import type { Category, PaginatedResponse } from '@/types'
 
 export const categoryService = {
   list: (type?: 'venue' | 'vendor') =>
-    serverApiClient.get<Category[]>('/categories/', {
+    serverApiClient.get<PaginatedResponse<Category>>('/categories/', {
       params: type ? { type } : undefined,
     }),
 

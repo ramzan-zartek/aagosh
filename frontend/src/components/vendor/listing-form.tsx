@@ -20,10 +20,10 @@ export function ListingForm({ initialData, listingType, onSubmit }: ListingFormP
   const [error, setError] = useState('')
 
   const { data: categories } = useSWR(`categories-${listingType}`, () =>
-    categoryService.list(listingType).then((r) => r.data)
+    categoryService.list(listingType).then((r) => r.data.results)
   )
   const { data: cities } = useSWR('cities', () =>
-    cityService.list().then((r) => r.data)
+    cityService.list().then((r) => r.data.results)
   )
 
   const [title, setTitle] = useState(initialData?.title || '')

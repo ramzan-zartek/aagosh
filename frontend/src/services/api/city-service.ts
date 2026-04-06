@@ -1,6 +1,6 @@
 import { serverApiClient } from './axios-client'
-import type { City } from '@/types'
+import type { City, PaginatedResponse } from '@/types'
 
 export const cityService = {
-  list: () => serverApiClient.get<City[]>('/cities/'),
+  list: () => serverApiClient.get<PaginatedResponse<City>>('/cities/'),
 }

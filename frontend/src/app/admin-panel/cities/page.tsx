@@ -12,7 +12,7 @@ export default function AdminCitiesPage() {
   const [loading, setLoading] = useState(false)
 
   const swrKey = 'admin-cities'
-  const { data: cities, isLoading } = useSWR(swrKey, () => adminService.listCities().then((r) => r.data))
+  const { data: cities, isLoading } = useSWR(swrKey, () => adminService.listCities().then((r) => r.data.results))
 
   const handleAdd = async () => {
     if (!name.trim()) return

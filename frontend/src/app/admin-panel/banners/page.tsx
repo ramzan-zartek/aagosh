@@ -15,7 +15,7 @@ export default function AdminBannersPage() {
   const fileRef = useRef<HTMLInputElement>(null)
 
   const swrKey = 'admin-banners'
-  const { data: banners, isLoading } = useSWR(swrKey, () => adminService.listBanners().then((r) => r.data))
+  const { data: banners, isLoading } = useSWR(swrKey, () => adminService.listBanners().then((r) => r.data.results))
 
   const handleAdd = async () => {
     if (!title || !file) return
