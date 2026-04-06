@@ -11,49 +11,129 @@ export function Header() {
   const { user, logout } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
-  useEffect(() => { setMounted(true) }, [])
+  useEffect(() => {
+    setMounted(true)
+    const handleScroll = () => setScrolled(window.scrollY > 8)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/in/en" className="text-xl font-bold text-[var(--color-primary)]">
-            EZvenues
+    <header
+      className={`sticky top-0 z-50 transition-shadow duration-300 ${
+        scrolled ? 'shadow-[var(--shadow-elevated)]' : ''
+      }`}
+      style={{ background: 'var(--color-surface)' }}
+    >
+      {/* Top bar */}
+      <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
+        <div className="flex items-center justify-between h-[68px]">
+
+          {/* Logo */}
+          <Link
+            href="/in/en"
+            className="font-headline italic text-[1.75rem] leading-none tracking-wide"
+            style={{ color: 'var(--color-primary)' }}
+          >
+            Aagosh
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6">
-            <Link href="/in/en/venues" className="text-gray-600 hover:text-gray-900">Venues</Link>
-            <Link href="/in/en/vendors" className="text-gray-600 hover:text-gray-900">Vendors</Link>
-          </nav>
+          {/* Desktop nav */}
+          <nav className="hidden md:flex items-center gap-8">
+            {[
+              { label: 'VENUES', href: '/in/en/venues' },
+              { label: 'VENDORS', href: '/in/en/vendors' },
+              { label: 'CONCIERGE', href: '/in/en/concierge' },
+            ].map(({ label, href }) => (
+              <Link
+                key={label}
+                href={href}
+                className="text-[0.7rem] font-semibold tracking-[0.15em] uppercase transition-colors duration-200"
+                style={{ color: 'var(--color-on-surface-variant)' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-primary)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-on-surface-variant)')}
+              >
+                {label}
+              </Link>
+            ))}
 
-          <div className="hidden md:flex items-center gap-4">
             {mounted && user ? (
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-gray-600">{user.name || user.phone}</span>
-                <button onClick={logout} className="text-sm text-gray-500 hover:text-gray-700">{t('logout')}</button>
-              </div>
+              <span
+                className="text-[0.7rem] font-semibold tracking-[0.15em] uppercase"
+                style={{ color: 'var(--color-on-surface-variant)' }}
+              >
+                {user.name || user.phone}
+              </span>
             ) : (
               <button
                 onClick={() => window.dispatchEvent(new CustomEvent('open-login-modal'))}
-                className="px-4 py-2 bg-[var(--color-primary)] text-white rounded-lg text-sm hover:bg-[var(--color-primary-light)] transition"
+                className="text-[0.7rem] font-semibold tracking-[0.15em] uppercase transition-colors duration-200"
+                style={{ color: 'var(--color-on-surface-variant)' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-primary)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-on-surface-variant)')}
               >
-                {t('login')}
+                LOG IN
               </button>
             )}
-          </div>
 
-          <button className="md:hidden p-2" onClick={() => setMobileOpen(!mobileOpen)}>
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {mobileOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
+            <Link
+              href="/in/en/about"
+              className="text-[0.7rem] font-semibold tracking-[0.15em] uppercase transition-colors duration-200"
+              style={{ color: 'var(--color-on-surface-variant)' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-primary)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-on-surface-variant)')}
+            >
+              ABOUT US
+            </Link>
+          </nav>
+
+          {/* Right side: Enquire + logout + hamburger */}
+          <div className="flex items-center gap-4">
+            {/* Enquire Now CTA */}
+            <Link
+              href="/in/en/enquire"
+              className="hidden md:inline-flex items-center btn-gold rounded-none px-5 py-2.5 text-[0.65rem] tracking-[0.18em]"
+            >
+              ENQUIRE NOW
+            </Link>
+
+            {/* Logged-in: logout link */}
+            {mounted && user && (
+              <button
+                onClick={logout}
+                className="hidden md:inline-block text-[0.65rem] tracking-[0.12em] uppercase transition-colors duration-200"
+                style={{ color: 'var(--color-on-surface-variant)' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-primary)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-on-surface-variant)')}
+              >
+                {t('logout')}
+              </button>
+            )}
+
+            {/* Hamburger */}
+            <button
+              className="md:hidden p-2 -mr-2 rounded-sm"
+              style={{ color: 'var(--color-on-surface)' }}
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+            >
+              <span className="material-symbols-outlined text-[22px]">
+                {mobileOpen ? 'close' : 'menu'}
+              </span>
+            </button>
+          </div>
         </div>
+
+        {/* Thin gold rule under header */}
+        <div
+          className="h-px w-full"
+          style={{ background: 'var(--color-outline-variant)' }}
+        />
       </div>
+
+      {/* Mobile drawer */}
       {mobileOpen && <MobileNav onClose={() => setMobileOpen(false)} />}
     </header>
   )
