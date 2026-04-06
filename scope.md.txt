@@ -1,0 +1,99 @@
+Name of platform : Aagosh
+
+Event Marketplace Platform – Vendor & Venue Discovery Module
+(Note: Logo to be generated using Gemini)
+I. OBJECTIVES & SYSTEM REQUIREMENTS
+Login with mobile number , OTP can be fixed for all numbers 123456, will integrate msg91 later. 
+The primary objective is to build a scalable vendor and venue discovery system that allows users to:
+Search by service category
+Filter by location
+Contact vendors directly or use concierge service
+The site must be SEO-First ( SEO is important for the growth)
+The system must also support the following requirements:
+Future expansion to other cities
+Lead tracking
+Scalable category addition
+A user login is required to view contact information.
+Important : the venue filtering system must be comprehensive , imagine you are a getting married and searching for wedding hall , what all filtered you need ? check competitors website and their filters available
+You can research the competitors and think of the best flow & UX
+II. SERVICE STRUCTURE
+
+Services are divided into two primary types:
+A. VENUES (Primary Category Group)
+Venue list , detailed view of venue -  relevant informations
+
+Venues are location-based and represent high-value bookings.
+
+Venue Sub-Categories:
+Wedding Halls
+Banquet Halls
+Convention Centers
+Beach Venues
+Backwater Resorts
+Destination Wedding Resorts
+Temple/Mosque/Church Event Halls
+Venue Filters:
+Budget range
+Capacity
+Rooms available
+Rating
+B. VENDORS (Service-Based Category Group)
+
+Vendor Categories:
+Photography & Media
+Event Photographers
+Event Videographers
+Drone Services
+Live Streaming Services
+Beauty & Styling
+Bridal Makeup Artists
+Groom Stylists
+Mehendi Artists
+Hair Stylists
+Decor & Design
+Event Decorators
+Floral Designers
+Stage Designers
+Light and Sound
+Food & Hospitality
+Caterers
+Entertainment
+DJs
+Live Bands
+Classical Musicians
+MC / Anchors
+Choreographers
+Other Essentials
+Event Managers
+Invitation Designers
+Return Gift Suppliers
+Rental Services (chairs, cutlery, mandap)
+
+Vendor Filters:
+Budget range
+Rating
+Verified
+
+Admin panel
+Login with email , password . All features  needed to operate the platform , track leads , add content and listings , manage banners , see user list , vendor list , edit vendors, 
+III. LEAD GENERATION FLOW
+
+The lead generation process offers three user options: Call, WhatsApp, or Get lowest Rate.
+The user can directly contact the vendors  via the above 2 options 
+Step 1: Contact Interaction
+
+When a user clicks “Contact Venue/Vendor”:
+The vendor's phone number and WhatsApp number are only revealed after the user logs in.
+Non-logged-in users must be prompted to log in to view phone numbers.
+Admin Requirement: The admin panel must receive an entry (e.g., "X user has revealed X venues/vendors phone number") for lead tracking.
+Step 2: Vendor Notification
+
+The vendor receives an email notification for a connection:
+The email should state that a person with phone number X and name Y has enquired about service Z, category P, at a specific date/time.
+The email must include the line: "This lead is brought to you by EZvenues." manage locations, 
+Step 3: Concierge Service ("Get Lowest Rate")
+
+The "Get lowest Rate" button should open a pop-up explaining the concierge service:
+Service Description: This option involves the user paying the admin X rupees and submitting their requirements.
+User Action: The user fills a form providing rough requirements.
+Admin Process: A notification via email goes to the admin. The admin will then enquire with each venue matching the requirement and manually contact the user to give them the best options.
