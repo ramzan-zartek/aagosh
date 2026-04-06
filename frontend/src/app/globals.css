@@ -107,6 +107,26 @@ body {
   box-shadow: 0 0 0 3px rgba(119, 90, 25, 0.1);
 }
 
+/* Admin input with visible border */
+.input-admin {
+  border: 1.5px solid var(--color-outline-variant);
+  background: var(--color-surface-container-low);
+  font-family: 'Manrope', sans-serif;
+  border-radius: 4px;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--color-on-surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-admin:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(119, 90, 25, 0.1);
+}
+.input-admin::placeholder {
+  color: var(--color-outline);
+}
+
 /* Status badges */
 .badge-published { background: #e8f5e9; color: #2e7d32; }
 .badge-pending { background: #fff3e0; color: #e65100; }

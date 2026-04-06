@@ -132,7 +132,7 @@ export default function AdminEditListingPage({ params }: { params: Promise<{ id:
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
                 className="w-full px-4 py-3 rounded-sm text-sm focus:outline-none input-editorial"
-                style={inputStyle}
+              style={inputStyle}
               >
                 <option value="draft">Draft</option>
                 <option value="pending">Pending Review</option>

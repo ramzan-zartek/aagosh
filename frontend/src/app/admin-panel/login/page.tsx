@@ -100,8 +100,7 @@ export default function AdminLoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="admin@aagosh.com"
-                className="input-editorial w-full px-4 py-3 rounded-sm text-sm text-[var(--color-on-surface)]"
-                style={{ background: 'var(--color-surface-container-low)' }}
+                className="input-admin w-full"
               />
             </div>
             <div>
@@ -114,8 +113,7 @@ export default function AdminLoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="••••••••"
-                className="input-editorial w-full px-4 py-3 rounded-sm text-sm text-[var(--color-on-surface)]"
-                style={{ background: 'var(--color-surface-container-low)' }}
+                className="input-admin w-full"
               />
             </div>
             <button
