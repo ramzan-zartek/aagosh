@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useAuth } from '@/hooks/use-auth'
+import { LocationSelector } from './location-selector'
 
 const navLinks = [
   { label: 'VENUES', href: '/in/en/venues' },
@@ -22,6 +23,11 @@ export function MobileNav({ onClose }: { onClose: () => void }) {
       }}
     >
       <div className="max-w-[1280px] mx-auto px-6 py-5 space-y-1">
+
+        {/* Location */}
+        <div className="py-3" style={{ borderBottom: '1px solid var(--color-outline-variant)' }}>
+          <LocationSelector />
+        </div>
 
         {/* Nav links */}
         {navLinks.map(({ label, href }) => (

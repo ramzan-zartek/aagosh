@@ -2,10 +2,11 @@
 
 import { useRouter, useSearchParams, usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import useSWR from 'swr'
 import { cityService } from '@/services/api/city-service'
 import { categoryService } from '@/services/api/category-service'
+import { useLocation } from '@/hooks/use-location'
 import type { Category } from '@/types'
 
 interface FilterConfig {
@@ -25,6 +26,7 @@ export function FilterSidebar({ config }: { config: FilterConfig }) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const { selectedCity } = useLocation()
 
   const [budgetMin, setBudgetMin] = useState(searchParams.get('budget_min') || '')
   const [budgetMax, setBudgetMax] = useState(searchParams.get('budget_max') || '')
@@ -37,6 +39,14 @@ export function FilterSidebar({ config }: { config: FilterConfig }) {
   const [subcategory, setSubcategory] = useState(searchParams.get('subcategory') || '')
   const [featured, setFeatured] = useState(searchParams.get('is_featured') === 'true')
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  // Sync with header location selector
+  useEffect(() => {
+    const newCity = selectedCity?.slug || ''
+    if (newCity !== city) {
+      setCity(newCity)
+    }
+  }, [selectedCity])
 
   const { data: cities } = useSWR(
     config.city ? 'filter-cities' : null,

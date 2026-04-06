@@ -3,6 +3,7 @@ import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { SUPPORTED_LOCALES } from '@/constants'
 import { AuthProvider } from '@/contexts/auth-provider'
+import { LocationProvider } from '@/contexts/location-provider'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { LoginModal } from '@/components/auth/login-modal'
@@ -24,10 +25,12 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider messages={messages}>
       <AuthProvider>
-        <Header />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
-        <LoginModal />
+        <LocationProvider>
+          <Header />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+          <LoginModal />
+        </LocationProvider>
       </AuthProvider>
     </NextIntlClientProvider>
   )

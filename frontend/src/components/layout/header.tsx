@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useAuth } from '@/hooks/use-auth'
 import { useState, useEffect } from 'react'
 import { MobileNav } from './mobile-nav'
+import { LocationSelector } from './location-selector'
 
 export function Header() {
   const t = useTranslations('common')
@@ -31,14 +32,20 @@ export function Header() {
       <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
         <div className="flex items-center justify-between h-[68px]">
 
-          {/* Logo */}
-          <Link
-            href="/in/en"
-            className="font-headline italic text-[1.75rem] leading-none tracking-wide"
-            style={{ color: 'var(--color-primary)' }}
-          >
-            Aagosh
-          </Link>
+          {/* Logo + Location */}
+          <div className="flex items-center gap-5">
+            <Link
+              href="/in/en"
+              className="font-headline italic text-[1.75rem] leading-none tracking-wide"
+              style={{ color: 'var(--color-primary)' }}
+            >
+              Aagosh
+            </Link>
+            <div className="hidden md:block h-6 w-px" style={{ background: 'var(--color-outline-variant)' }} />
+            <div className="hidden md:block">
+              <LocationSelector />
+            </div>
+          </div>
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-8">
