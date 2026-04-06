@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useState, useCallback, useEffect, ReactNode } from 'react'
+import { createContext, useState, useCallback, ReactNode } from 'react'
 import type { User, AuthTokens } from '@/types'
 import { authService } from '@/services/api/auth-service'
 
@@ -20,20 +20,26 @@ export const AuthContext = createContext<AuthContextType>({
   isAuthenticated: false,
 })
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [tokens, setTokens] = useState<AuthTokens | null>(null)
+function readStoredUser(): User | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = localStorage.getItem('user')
+    return raw ? (JSON.parse(raw) as User) : null
+  } catch {
+    return null
+  }
+}
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    const storedUser = localStorage.getItem('user')
-    const accessToken = localStorage.getItem('access_token')
-    const refreshToken = localStorage.getItem('refresh_token')
-    if (storedUser && accessToken && refreshToken) {
-      setUser(JSON.parse(storedUser))
-      setTokens({ access: accessToken, refresh: refreshToken })
-    }
-  }, [])
+function readStoredTokens(): AuthTokens | null {
+  if (typeof window === 'undefined') return null
+  const access = localStorage.getItem('access_token')
+  const refresh = localStorage.getItem('refresh_token')
+  return access && refresh ? { access, refresh } : null
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(readStoredUser)
+  const [tokens, setTokens] = useState<AuthTokens | null>(readStoredTokens)
 
   const login = useCallback((user: User, tokens: AuthTokens) => {
     setUser(user)

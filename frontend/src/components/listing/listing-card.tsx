@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import type { VenueListItem, VendorListItem } from '@/types'
 
 interface ListingCardProps {
@@ -15,9 +16,9 @@ export function ListingCard({ item, type, categorySlug }: ListingCardProps) {
 
   return (
     <Link href={href} className="group block border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition">
-      <div className="aspect-[4/3] bg-gray-100 overflow-hidden">
+      <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden">
         {item.primary_image ? (
-          <img src={item.primary_image.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <Image src={item.primary_image.image} alt={item.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" unoptimized />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">No Image</div>
         )}

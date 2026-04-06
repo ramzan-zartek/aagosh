@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Image from 'next/image'
 import type { Banner } from '@/types'
 
 export function BannerCarousel({ banners }: { banners: Banner[] }) {
@@ -22,7 +23,7 @@ export function BannerCarousel({ banners }: { banners: Banner[] }) {
     <section className="py-8">
       <div className="relative rounded-xl overflow-hidden aspect-[3/1] bg-gray-100">
         <a href={banner.link || '#'} target={banner.link ? '_blank' : undefined} rel="noopener">
-          <img src={banner.image} alt={banner.title} className="w-full h-full object-cover" />
+          <Image src={banner.image} alt={banner.title} fill className="object-cover" unoptimized />
         </a>
         {banners.length > 1 && (
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">

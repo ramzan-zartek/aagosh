@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import type { VenueListItem, VendorListItem } from '@/types'
 
 interface FeaturedSectionProps {
@@ -26,9 +27,9 @@ export function FeaturedSection({ title, viewAllLink, items, type }: FeaturedSec
 
           return (
             <Link key={item.id} href={detailPath} className="group">
-              <div className="aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden mb-3">
+              <div className="relative aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden mb-3">
                 {item.primary_image ? (
-                  <img src={item.primary_image.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <Image src={item.primary_image.image} alt={item.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" unoptimized />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-gray-400">No Image</div>
                 )}
