@@ -9,7 +9,7 @@ import { useVendorAuth } from '@/hooks/use-vendor-auth'
 
 export default function VendorLoginPage() {
   useVendorAuth({ redirectIfAuth: true })
-  const { login } = useAuth()
+  const { login, logout, user } = useAuth()
   const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -22,6 +22,10 @@ export default function VendorLoginPage() {
     setLoading(true)
     setError('')
     try {
+      // Clear any existing non-vendor session first
+      if (user && user.role !== 'vendor') {
+        await logout()
+      }
       const { data } = await authService.vendorLogin(email, password)
       login(data.user, data.tokens)
       router.replace('/vendor/dashboard')

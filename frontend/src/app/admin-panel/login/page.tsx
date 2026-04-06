@@ -7,7 +7,7 @@ import apiClient from '@/services/api/axios-client'
 import type { User, AuthTokens } from '@/types'
 
 export default function AdminLoginPage() {
-  const { login, isAuthenticated, user } = useAuth()
+  const { login, logout, isAuthenticated, user } = useAuth()
   const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -29,6 +29,10 @@ export default function AdminLoginPage() {
     setLoading(true)
     setError('')
     try {
+      // Clear any existing non-admin session first
+      if (user && user.role !== 'admin') {
+        await logout()
+      }
       const { data } = await apiClient.post<{ user: User; tokens: AuthTokens }>('/auth/admin/login/', { email, password })
       login(data.user, data.tokens)
       router.replace('/admin-panel/dashboard')
