@@ -12,9 +12,10 @@ interface ListingFormProps {
   initialData?: Partial<VendorListingCreate> & { id?: number }
   listingType: 'venue' | 'vendor'
   onSubmit: (data: VendorListingCreate) => Promise<void>
+  skipRedirect?: boolean
 }
 
-export function ListingForm({ initialData, listingType, onSubmit }: ListingFormProps) {
+export function ListingForm({ initialData, listingType, onSubmit, skipRedirect }: ListingFormProps) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -71,7 +72,7 @@ export function ListingForm({ initialData, listingType, onSubmit }: ListingFormP
         }),
       }
       await onSubmit(data)
-      router.push('/vendor/listings')
+      if (!skipRedirect) router.push('/vendor/listings')
     } catch (err) {
       const e = err as { response?: { data?: { detail?: string; slug?: string[] } } }
       setError(e.response?.data?.detail || e.response?.data?.slug?.[0] || 'Failed to save listing')
