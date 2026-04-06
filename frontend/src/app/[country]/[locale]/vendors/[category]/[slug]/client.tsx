@@ -12,7 +12,7 @@ export function VendorDetailClient({ vendor, category, related }: { vendor: Vend
   return (
     <>
       <ContactSection listing={vendor} type="vendor" onConciergeClick={() => setConciergeOpen(true)} />
-      <RelatedListings title="Similar Vendors" items={related} type="vendor" categorySlug={category} />
+      <RelatedListings title="People Also Viewed" items={related} type="vendor" categorySlug={category} />
       <ConciergeModal isOpen={conciergeOpen} onClose={() => setConciergeOpen(false)} listingId={vendor.id} listingType="vendor" listingTitle={vendor.title} />
     </>
   )

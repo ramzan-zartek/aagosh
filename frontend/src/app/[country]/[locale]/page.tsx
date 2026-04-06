@@ -19,12 +19,28 @@ export default async function HomePage() {
   return (
     <>
       <HeroSearch />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BannerCarousel banners={banners} />
-        <CategoryGrid title="Venue Categories" categories={venueCategories} basePath="/in/en/venues" />
-        <FeaturedSection title="Featured Venues" viewAllLink="/in/en/venues" items={featuredVenues} type="venue" />
-        <CategoryGrid title="Vendor Categories" categories={vendorCategories} basePath="/in/en/vendors" />
-        <FeaturedSection title="Featured Vendors" viewAllLink="/in/en/vendors" items={featuredVendors} type="vendor" />
+
+      {/* Signature Venues */}
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FeaturedSection title="Signature Venues" viewAllLink="/in/en/venues" items={featuredVenues} type="venue" />
+      </div>
+
+      {/* Venue Categories */}
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <CategoryGrid title="Discover Your Canvas" categories={venueCategories} basePath="/in/en/venues" />
+      </div>
+
+      {/* Concierge / Banner CTA */}
+      <BannerCarousel banners={banners} />
+
+      {/* Artisan Vendors */}
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FeaturedSection title="Artisan Vendors" viewAllLink="/in/en/vendors" items={featuredVendors} type="vendor" />
+      </div>
+
+      {/* Vendor Categories */}
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <CategoryGrid title="Vendor Services" categories={vendorCategories} basePath="/in/en/vendors" />
       </div>
     </>
   )

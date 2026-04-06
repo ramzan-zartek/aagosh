@@ -41,42 +41,92 @@ export function ConciergeModal({ isOpen, onClose, listingId, listingType, listin
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-      <div className="relative bg-white rounded-xl p-6 w-full max-w-md mx-4 shadow-xl">
-        <button onClick={onClose} className="absolute top-3 right-3 text-gray-400 hover:text-gray-600">
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative bg-[var(--color-surface)] rounded-xl p-6 md:p-8 w-full max-w-md mx-4 shadow-xl">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 text-[var(--color-outline)] hover:text-[var(--color-on-surface)] transition-colors"
+        >
+          <span className="material-symbols-outlined">close</span>
         </button>
 
         {submitted ? (
-          <div className="text-center py-6">
-            <div className="text-4xl mb-3">✓</div>
-            <h3 className="text-lg font-bold">Request Submitted!</h3>
-            <p className="text-sm text-gray-500 mt-2">Our team will contact you with the best deals for {listingTitle}.</p>
-            <button onClick={onClose} className="mt-4 px-4 py-2 bg-[var(--color-primary)] text-white rounded-lg text-sm">Done</button>
+          <div className="text-center py-8 space-y-4">
+            <span className="material-symbols-outlined text-5xl text-[var(--color-primary)]" style={{ fontVariationSettings: "'FILL' 1" }}>
+              check_circle
+            </span>
+            <h3 className="font-headline italic text-2xl text-[var(--color-on-surface)]">Request Submitted</h3>
+            <p className="text-sm text-[var(--color-secondary)]">
+              Our concierge team will contact you with the best deals for {listingTitle}.
+            </p>
+            <button
+              onClick={onClose}
+              className="btn-gold px-8 py-3 rounded-sm text-xs tracking-widest mt-4"
+            >
+              Done
+            </button>
           </div>
         ) : (
           <>
-            <h2 className="text-lg font-bold mb-1">{t('title')}</h2>
-            <p className="text-sm text-gray-500 mb-4">{t('description')}</p>
-            <form onSubmit={handleSubmit} className="space-y-3">
-              <textarea value={requirements} onChange={(e) => setRequirements(e.target.value)}
-                placeholder={t('requirementsPlaceholder')} rows={3} required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
-              <div className="grid grid-cols-2 gap-3">
+            <div className="flex items-center gap-4 mb-6">
+              <span className="w-10 h-px bg-[var(--color-primary)]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--color-primary)]">
+                Concierge
+              </span>
+            </div>
+            <h2 className="font-headline italic text-2xl text-[var(--color-on-surface)] mb-2">{t('title')}</h2>
+            <p className="text-sm text-[var(--color-secondary)] mb-6">{t('description')}</p>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="text-xs font-bold uppercase tracking-widest text-[var(--color-on-surface)] mb-2 block">
+                  Requirements
+                </label>
+                <textarea
+                  value={requirements}
+                  onChange={(e) => setRequirements(e.target.value)}
+                  placeholder={t('requirementsPlaceholder')}
+                  rows={3}
+                  required
+                  className="input-editorial w-full px-4 py-3 rounded-sm text-sm"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs text-gray-600">{t('eventDate')}</label>
-                  <input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" />
+                  <label className="text-xs font-bold uppercase tracking-widest text-[var(--color-on-surface)] mb-2 block">
+                    {t('eventDate')}
+                  </label>
+                  <input
+                    type="date"
+                    value={eventDate}
+                    onChange={(e) => setEventDate(e.target.value)}
+                    className="input-editorial w-full px-4 py-3 rounded-sm text-sm"
+                  />
                 </div>
                 <div>
-                  <label className="text-xs text-gray-600">{t('guestCount')}</label>
-                  <input type="number" value={guestCount} onChange={(e) => setGuestCount(e.target.value)} placeholder="e.g. 200" className="w-full px-3 py-2 border rounded-lg text-sm" />
+                  <label className="text-xs font-bold uppercase tracking-widest text-[var(--color-on-surface)] mb-2 block">
+                    {t('guestCount')}
+                  </label>
+                  <input
+                    type="number"
+                    value={guestCount}
+                    onChange={(e) => setGuestCount(e.target.value)}
+                    placeholder="e.g. 200"
+                    className="input-editorial w-full px-4 py-3 rounded-sm text-sm"
+                  />
                 </div>
               </div>
-              <button type="submit" disabled={loading || !requirements.trim()}
-                className="w-full py-2.5 bg-[var(--color-accent)] text-white rounded-lg hover:bg-red-600 disabled:opacity-50 transition font-medium text-sm">
-                {loading ? '...' : t('submit')}
+              <button
+                type="submit"
+                disabled={loading || !requirements.trim()}
+                className="btn-gold w-full py-3 rounded-sm text-xs tracking-widest disabled:opacity-50 shadow-lg shadow-[var(--color-primary)]/20"
+              >
+                {loading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span className="material-symbols-outlined animate-spin text-sm">progress_activity</span>
+                    Processing...
+                  </span>
+                ) : t('submit')}
               </button>
             </form>
           </>

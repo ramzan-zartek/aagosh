@@ -9,8 +9,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params
   const title = category.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   return {
-    title: `${title} | EZvenues`,
-    description: `Find the best ${title.toLowerCase()} for your event. Compare prices and reviews.`,
+    title: `${title} | Aagosh`,
+    description: `Discover the finest ${title.toLowerCase()} for your event. Compare prices and reviews.`,
   }
 }
 
@@ -44,16 +44,42 @@ export default async function VendorCategoryPage({
   const title = category.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-2xl font-bold mb-6">{title}</h1>
-      <div className="flex flex-col lg:flex-row gap-8">
-        <FilterSidebar config={{ budget: true, rating: true, verified: true, city: true, subcategory: true, type: 'vendor' }} />
-        <div className="flex-1">
+    <div className="pt-8 pb-20 min-h-screen max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-12">
+      <FilterSidebar config={{ budget: true, rating: true, verified: true, city: true, subcategory: true, type: 'vendor' }} />
+
+      <section className="flex-1">
+        <header className="mb-12 flex flex-col md:flex-row justify-between md:items-end gap-4">
+          <div className="max-w-xl">
+            <h1 className="font-headline text-4xl md:text-5xl text-[var(--color-on-surface)] mb-4">
+              Artisan <span className="italic text-[var(--color-primary)]">{title}</span>
+            </h1>
+            <p className="text-[var(--color-secondary)] leading-relaxed text-sm">
+              Handpicked editorial selection of the finest {title.toLowerCase()} artisans for your celebration.
+            </p>
+          </div>
           <SortBar count={data.count} />
-          <ListingGrid items={data.results} type="vendor" categorySlug={category} />
-          <Pagination count={data.count} />
-        </div>
-      </div>
+        </header>
+
+        <ListingGrid items={data.results} type="vendor" categorySlug={category} />
+        <Pagination count={data.count} />
+
+        <footer className="mt-24 pt-16 border-t border-[var(--color-outline-variant)]/20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div className="space-y-6">
+              <h3 className="font-headline italic text-2xl md:text-3xl text-[var(--color-on-surface)]">Curated {title}</h3>
+              <p className="text-[var(--color-secondary)] leading-relaxed text-sm">
+                Every {title.toLowerCase()} vendor on Aagosh is personally vetted by our editorial team. We ensure the highest standards of craftsmanship and service for your most celebrated moments.
+              </p>
+            </div>
+            <div className="space-y-6">
+              <h3 className="font-headline italic text-2xl md:text-3xl text-[var(--color-on-surface)]">Concierge Access</h3>
+              <p className="text-[var(--color-secondary)] leading-relaxed text-sm">
+                Our Concierge service connects you directly with vendor specialists who can negotiate exclusive terms, coordinate site visits, and ensure seamless event coordination.
+              </p>
+            </div>
+          </div>
+        </footer>
+      </section>
     </div>
   )
 }

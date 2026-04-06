@@ -36,6 +36,7 @@ export function FilterSidebar({ config }: { config: FilterConfig }) {
   const [city, setCity] = useState(searchParams.get('city') || '')
   const [subcategory, setSubcategory] = useState(searchParams.get('subcategory') || '')
   const [featured, setFeatured] = useState(searchParams.get('is_featured') === 'true')
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   const { data: cities } = useSWR(
     config.city ? 'filter-cities' : null,
@@ -78,6 +79,7 @@ export function FilterSidebar({ config }: { config: FilterConfig }) {
     }
     params.delete('page')
     router.push(`${pathname}?${params.toString()}`)
+    setMobileOpen(false)
   }
 
   const clearFilters = () => {
@@ -85,92 +87,223 @@ export function FilterSidebar({ config }: { config: FilterConfig }) {
     setRoomsMin(''); setRatingMin(''); setVerified(false)
     setCity(''); setSubcategory(''); setFeatured(false)
     router.push(pathname)
+    setMobileOpen(false)
   }
 
-  return (
-    <aside className="w-full lg:w-64 shrink-0">
-      <div className="sticky top-20 border border-gray-200 rounded-xl p-4 space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="font-semibold">{t('filters')}</h3>
-          <button onClick={clearFilters} className="text-xs text-gray-500 hover:text-gray-700">{t('clear')}</button>
+  const filterContent = (
+    <div className="space-y-8">
+      {/* City */}
+      {config.city && cities && cities.length > 0 && (
+        <div className="space-y-3">
+          <label className="text-xs font-bold uppercase tracking-widest text-[var(--color-on-surface)]">{t('city')}</label>
+          <select
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className="input-editorial w-full px-3 py-2 rounded-sm text-sm"
+          >
+            <option value="">All Cities</option>
+            {cities.map((c) => <option key={c.id} value={c.slug}>{c.name}</option>)}
+          </select>
         </div>
+      )}
 
-        {config.city && cities && cities.length > 0 && (
-          <div>
-            <label className="text-sm font-medium text-gray-700">{t('city')}</label>
-            <select value={city} onChange={(e) => setCity(e.target.value)} className="w-full px-2 py-1.5 border rounded text-sm mt-1">
-              <option value="">All Cities</option>
-              {cities.map((c) => <option key={c.id} value={c.slug}>{c.name}</option>)}
-            </select>
-          </div>
-        )}
+      {/* Subcategory */}
+      {config.subcategory && currentCategory && currentCategory.subcategories.length > 0 && (
+        <div className="space-y-3">
+          <label className="text-xs font-bold uppercase tracking-widest text-[var(--color-on-surface)]">{t('subcategory')}</label>
+          <select
+            value={subcategory}
+            onChange={(e) => setSubcategory(e.target.value)}
+            className="input-editorial w-full px-3 py-2 rounded-sm text-sm"
+          >
+            <option value="">All</option>
+            {currentCategory.subcategories.map((sc) => <option key={sc.id} value={sc.slug}>{sc.name}</option>)}
+          </select>
+        </div>
+      )}
 
-        {config.subcategory && currentCategory && currentCategory.subcategories.length > 0 && (
-          <div>
-            <label className="text-sm font-medium text-gray-700">{t('subcategory')}</label>
-            <select value={subcategory} onChange={(e) => setSubcategory(e.target.value)} className="w-full px-2 py-1.5 border rounded text-sm mt-1">
-              <option value="">All</option>
-              {currentCategory.subcategories.map((sc) => <option key={sc.id} value={sc.slug}>{sc.name}</option>)}
-            </select>
-          </div>
-        )}
-
-        {config.budget && (
-          <div>
-            <label className="text-sm font-medium text-gray-700">{t('budget')}</label>
-            <div className="flex gap-2 mt-1">
-              <input type="number" value={budgetMin} onChange={(e) => setBudgetMin(e.target.value)} placeholder="Min" className="w-full px-2 py-1.5 border rounded text-sm" />
-              <input type="number" value={budgetMax} onChange={(e) => setBudgetMax(e.target.value)} placeholder="Max" className="w-full px-2 py-1.5 border rounded text-sm" />
-            </div>
-          </div>
-        )}
-
-        {config.capacity && (
-          <div>
-            <label className="text-sm font-medium text-gray-700">{t('capacity')}</label>
-            <div className="flex gap-2 mt-1">
-              <input type="number" value={capacityMin} onChange={(e) => setCapacityMin(e.target.value)} placeholder="Min" className="w-full px-2 py-1.5 border rounded text-sm" />
-              <input type="number" value={capacityMax} onChange={(e) => setCapacityMax(e.target.value)} placeholder="Max" className="w-full px-2 py-1.5 border rounded text-sm" />
-            </div>
-          </div>
-        )}
-
-        {config.rooms && (
-          <div>
-            <label className="text-sm font-medium text-gray-700">{t('rooms')}</label>
-            <input type="number" value={roomsMin} onChange={(e) => setRoomsMin(e.target.value)} placeholder="Min rooms" className="w-full px-2 py-1.5 border rounded text-sm mt-1" />
-          </div>
-        )}
-
-        {config.rating && (
-          <div>
-            <label className="text-sm font-medium text-gray-700">{t('rating')}</label>
-            <select value={ratingMin} onChange={(e) => setRatingMin(e.target.value)} className="w-full px-2 py-1.5 border rounded text-sm mt-1">
-              <option value="">Any</option>
-              <option value="3">3+ stars</option>
-              <option value="3.5">3.5+ stars</option>
-              <option value="4">4+ stars</option>
-              <option value="4.5">4.5+ stars</option>
-            </select>
-          </div>
-        )}
-
-        {config.verified && (
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={verified} onChange={(e) => setVerified(e.target.checked)} className="rounded" />
-            {t('verified')} only
+      {/* Budget Range */}
+      {config.budget && (
+        <div className="space-y-3">
+          <label className="text-xs font-bold uppercase tracking-widest flex justify-between text-[var(--color-on-surface)]">
+            {t('budget')}
+            <span className="text-[var(--color-primary)] italic font-headline text-xs font-normal">
+              {budgetMin || budgetMax ? 'Custom' : 'Any'}
+            </span>
           </label>
-        )}
+          <div className="flex gap-2">
+            <input
+              type="number"
+              value={budgetMin}
+              onChange={(e) => setBudgetMin(e.target.value)}
+              placeholder="Min"
+              className="input-editorial w-full px-3 py-2 rounded-sm text-sm"
+            />
+            <input
+              type="number"
+              value={budgetMax}
+              onChange={(e) => setBudgetMax(e.target.value)}
+              placeholder="Max"
+              className="input-editorial w-full px-3 py-2 rounded-sm text-sm"
+            />
+          </div>
+        </div>
+      )}
 
-        {config.featured && (
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="rounded" />
-            {t('featured')} only
-          </label>
-        )}
+      {/* Guest Capacity */}
+      {config.capacity && (
+        <div className="space-y-3">
+          <label className="text-xs font-bold uppercase tracking-widest text-[var(--color-on-surface)]">{t('capacity')}</label>
+          <div className="grid grid-cols-1 gap-2">
+            {[
+              { min: '', max: '200', label: '0 - 200 Guests' },
+              { min: '200', max: '500', label: '200 - 500 Guests' },
+              { min: '500', max: '', label: '500+ Guests' },
+            ].map((opt) => (
+              <label key={opt.label} className="flex items-center gap-3 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  checked={capacityMin === opt.min && capacityMax === opt.max}
+                  onChange={() => {
+                    if (capacityMin === opt.min && capacityMax === opt.max) {
+                      setCapacityMin(''); setCapacityMax('')
+                    } else {
+                      setCapacityMin(opt.min); setCapacityMax(opt.max)
+                    }
+                  }}
+                  className="w-4 h-4 border-[var(--color-outline-variant)] text-[var(--color-primary)] focus:ring-[var(--color-primary)] rounded-sm"
+                />
+                <span className="text-sm text-[var(--color-on-surface)] group-hover:text-[var(--color-primary)] transition-colors">
+                  {opt.label}
+                </span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
 
-        <button onClick={applyFilters} className="w-full py-2 bg-[var(--color-primary)] text-white rounded-lg text-sm hover:bg-[var(--color-primary-light)] transition">{t('apply')}</button>
+      {/* Rooms */}
+      {config.rooms && (
+        <div className="space-y-3">
+          <label className="text-xs font-bold uppercase tracking-widest text-[var(--color-on-surface)]">{t('rooms')}</label>
+          <input
+            type="number"
+            value={roomsMin}
+            onChange={(e) => setRoomsMin(e.target.value)}
+            placeholder="Min rooms"
+            className="input-editorial w-full px-3 py-2 rounded-sm text-sm"
+          />
+        </div>
+      )}
+
+      {/* Rating */}
+      {config.rating && (
+        <div className="space-y-3 border-t border-[var(--color-outline-variant)]/20 pt-6">
+          <label className="text-xs font-bold uppercase tracking-widest text-[var(--color-on-surface)]">{t('rating')}</label>
+          <div className="flex gap-2">
+            {['4', '4.5', '5'].map((val) => (
+              <button
+                key={val}
+                onClick={() => setRatingMin(ratingMin === val ? '' : val)}
+                className={`w-12 h-8 rounded-sm flex items-center justify-center text-xs font-bold transition-colors ${
+                  ratingMin === val
+                    ? 'bg-[var(--color-primary)] text-white'
+                    : 'bg-[var(--color-surface-container-high)] text-[var(--color-primary)] hover:bg-[var(--color-primary-fixed)]'
+                }`}
+              >
+                {val}+
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Toggles */}
+      {(config.verified || config.featured) && (
+        <div className="space-y-3 border-t border-[var(--color-outline-variant)]/20 pt-6">
+          <label className="text-xs font-bold uppercase tracking-widest text-[var(--color-on-surface)]">Preferences</label>
+          <div className="space-y-3">
+            {config.verified && (
+              <label className="flex items-center justify-between group cursor-pointer">
+                <span className="text-sm text-[var(--color-on-surface)]">{t('verified')} Only</span>
+                <button
+                  onClick={() => setVerified(!verified)}
+                  className={`w-8 h-4 rounded-full relative transition-colors ${verified ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-outline-variant)]'}`}
+                >
+                  <div className={`absolute top-1 w-2 h-2 bg-white rounded-full transition-all ${verified ? 'right-1' : 'left-1'}`} />
+                </button>
+              </label>
+            )}
+            {config.featured && (
+              <label className="flex items-center justify-between group cursor-pointer">
+                <span className="text-sm text-[var(--color-on-surface)]">{t('featured')} Only</span>
+                <button
+                  onClick={() => setFeatured(!featured)}
+                  className={`w-8 h-4 rounded-full relative transition-colors ${featured ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-outline-variant)]'}`}
+                >
+                  <div className={`absolute top-1 w-2 h-2 bg-white rounded-full transition-all ${featured ? 'right-1' : 'left-1'}`} />
+                </button>
+              </label>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Actions */}
+      <div className="space-y-3 pt-4">
+        <button
+          onClick={applyFilters}
+          className="btn-gold w-full py-3 rounded-sm text-xs tracking-widest"
+        >
+          {t('apply')}
+        </button>
+        <button
+          onClick={clearFilters}
+          className="w-full py-3 text-xs uppercase tracking-widest text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors"
+        >
+          {t('clear')}
+        </button>
       </div>
-    </aside>
+    </div>
+  )
+
+  return (
+    <>
+      {/* Mobile filter toggle */}
+      <button
+        onClick={() => setMobileOpen(true)}
+        className="lg:hidden btn-ghost flex items-center gap-2 px-4 py-2 rounded-sm text-xs uppercase tracking-widest mb-4"
+      >
+        <span className="material-symbols-outlined text-sm">tune</span>
+        Filters
+      </button>
+
+      {/* Mobile overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
+          <div className="absolute right-0 top-0 h-full w-80 bg-[var(--color-surface)] overflow-y-auto p-6">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-headline italic text-2xl text-[var(--color-primary)]">The Curator</h3>
+              <button onClick={() => setMobileOpen(false)}>
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            {filterContent}
+          </div>
+        </div>
+      )}
+
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:block w-72 shrink-0 space-y-8">
+        <div className="space-y-2">
+          <h3 className="font-headline italic text-2xl text-[var(--color-primary)]">The Curator</h3>
+          <p className="text-xs uppercase tracking-widest text-[var(--color-secondary)]">Luxury Event Boutique</p>
+        </div>
+        <div className="bg-[var(--color-surface-container-low)] p-6 rounded-lg">
+          {filterContent}
+        </div>
+      </aside>
+    </>
   )
 }

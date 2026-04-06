@@ -14,23 +14,29 @@ export function RelatedListings({ title, items, type, categorySlug }: RelatedLis
   const basePath = type === 'venue' ? '/in/en/venues' : '/in/en/vendors'
 
   return (
-    <section className="mt-12">
-      <h2 className="text-xl font-bold mb-4">{title}</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {items.slice(0, 6).map((item) => (
-          <Link key={item.id} href={`${basePath}/${categorySlug}/${item.slug}`}
-            className="flex gap-3 p-3 border border-gray-200 rounded-lg hover:shadow-md transition">
-            <div className="relative w-20 h-16 bg-gray-100 rounded overflow-hidden shrink-0">
+    <section className="mt-8">
+      <h4 className="text-xs uppercase tracking-widest font-bold text-[var(--color-on-surface)] mb-6">{title}</h4>
+      <div className="space-y-4">
+        {items.slice(0, 4).map((item) => (
+          <Link
+            key={item.id}
+            href={`${basePath}/${categorySlug}/${item.slug}`}
+            className="flex gap-4 items-center bg-white p-2 rounded-lg group cursor-pointer hover:shadow-sm transition-shadow"
+          >
+            <div className="relative w-16 h-16 rounded-md overflow-hidden shrink-0 bg-[var(--color-surface-container)]">
               {item.primary_image ? (
                 <Image src={item.primary_image.image} alt={item.title} fill className="object-cover" unoptimized />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-xs text-gray-400">No img</div>
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="material-symbols-outlined text-sm text-[var(--color-outline-variant)]">image</span>
+                </div>
               )}
             </div>
             <div className="min-w-0">
-              <h3 className="font-medium text-sm line-clamp-1">{item.title}</h3>
-              <p className="text-xs text-gray-500">{item.city_name}</p>
-              {parseFloat(item.rating) > 0 && <span className="text-xs text-yellow-600">★ {item.rating}</span>}
+              <p className="text-sm font-bold text-[var(--color-on-surface)] truncate group-hover:text-[var(--color-primary)] transition-colors">
+                {item.title}
+              </p>
+              <p className="text-xs text-[var(--color-on-surface-variant)]">{item.city_name}</p>
             </div>
           </Link>
         ))}
