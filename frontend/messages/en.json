@@ -2,6 +2,64 @@
   "common": {
     "search": "Search",
     "login": "Login",
-    "logout": "Logout"
+    "logout": "Logout",
+    "viewAll": "View All",
+    "loading": "Loading...",
+    "noResults": "No results found",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "getLowestRate": "Get Lowest Rate",
+    "filters": "Filters",
+    "sortBy": "Sort By",
+    "rating": "Rating",
+    "newest": "Newest",
+    "popularity": "Popularity",
+    "apply": "Apply",
+    "clear": "Clear",
+    "budget": "Budget",
+    "capacity": "Capacity",
+    "rooms": "Rooms",
+    "verified": "Verified"
+  },
+  "home": {
+    "heroTitle": "Find the Perfect Venue & Vendors for Your Event",
+    "heroSubtitle": "Browse top-rated venues and vendors in your city",
+    "searchPlaceholder": "Search venues, vendors...",
+    "featuredVenues": "Featured Venues",
+    "featuredVendors": "Featured Vendors",
+    "browseCategories": "Browse Categories",
+    "venueCategories": "Venue Categories",
+    "vendorCategories": "Vendor Categories"
+  },
+  "venue": {
+    "title": "Venues",
+    "capacity": "Capacity",
+    "rooms": "Rooms Available",
+    "amenities": "Amenities",
+    "contactVenue": "Contact Venue",
+    "relatedVenues": "Similar Venues"
+  },
+  "vendor": {
+    "title": "Vendors",
+    "services": "Services Offered",
+    "contactVendor": "Contact Vendor",
+    "relatedVendors": "Similar Vendors"
+  },
+  "auth": {
+    "loginTitle": "Login to Continue",
+    "loginSubtitle": "Enter your mobile number to view contact details",
+    "phonePlaceholder": "Enter mobile number",
+    "otpPlaceholder": "Enter OTP",
+    "sendOtp": "Send OTP",
+    "verifyOtp": "Verify OTP",
+    "otpSent": "OTP sent to your mobile number"
+  },
+  "concierge": {
+    "title": "Get the Lowest Rate",
+    "description": "Our team will contact multiple venues matching your requirements and get you the best deal.",
+    "requirementsPlaceholder": "Describe your event requirements...",
+    "eventDate": "Event Date",
+    "guestCount": "Expected Guests",
+    "submit": "Submit Request"
   }
 }
