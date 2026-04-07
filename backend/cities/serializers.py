@@ -11,4 +11,4 @@ class CitySerializer(serializers.ModelSerializer):
 class CityListSerializer(serializers.ModelSerializer):
     class Meta:
         model = City
-        fields = ('id', 'name', 'slug')
+        fields = ('id', 'name', 'slug', 'is_active', 'order')
